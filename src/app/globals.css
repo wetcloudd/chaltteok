@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+/* 찰떡 디자인 토큰 (PRD 8장: 미니멀) */
+@theme {
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+
+  --color-brand: #e5557e; /* 찰떡 핑크: 버튼·선택 상태에만 */
+  --color-brand-soft: #fdeef3;
+  --color-brand-strong: #c93c65;
+  --color-ink: #111111; /* 본문 */
+  --color-sub: #6b6b6b; /* 보조 텍스트 */
+  --color-faint: #a3a3a3;
+  --color-line: #ebebeb; /* 1px 테두리 */
+  --color-soft: #f7f7f7; /* 옅은 배경 */
+  --color-warn: #b45309;
+  --color-warn-soft: #fff7ed;
+
+  --radius-card: 12px;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  letter-spacing: -0.01em;
+  word-break: keep-all;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}

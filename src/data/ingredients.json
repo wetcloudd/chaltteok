@@ -1,0 +1,2901 @@
+[
+  {
+    "name": "글리세린",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 104,
+    "note": "대표적인 보습제(휴멕턴트)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 66,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "판테놀",
+    "effect_tags": [
+      "보습",
+      "진정",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 65,
+    "note": "프로비타민 B5. 진정·피부 장벽 회복 보조",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "토코페롤",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 56,
+    "note": "비타민E",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "나이아신아마이드",
+    "effect_tags": [
+      "미백·잡티",
+      "피지·모공",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "미백",
+    "weight": 1.0,
+    "product_count": 52,
+    "note": "비타민 B3. 미백 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알란토인",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 47,
+    "note": "진정·피부 보호",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아데노신",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "주름개선",
+    "weight": 1.0,
+    "product_count": 46,
+    "note": "주름개선 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "세라마이드엔피",
+    "effect_tags": [
+      "장벽",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 41,
+    "note": "세라마이드 계열. 피부 장벽 핵심 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "베타인",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 36,
+    "note": "아미노산 유래 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드롤라이즈드하이알루로닉애씨드",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 33,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "스쿠알란",
+    "effect_tags": [
+      "보습",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 32,
+    "note": "피부 유사 오일. 가볍게 보습",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이알루로닉애씨드",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 29,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "마데카소사이드",
+    "effect_tags": [
+      "진정",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 25,
+    "note": "병풀 유래 핵심 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "병풀추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 25,
+    "note": "병풀(시카) 계열 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "베타-글루칸",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 23,
+    "note": "보습·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐아세틸레이티드하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 20,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐하이알루로네이트크로스폴리머",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 19,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "콜레스테롤",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 18,
+    "note": "세라마이드·지방산과 함께 피부 장벽 지질 구성",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드롤라이즈드소듐하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 17,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "다이포타슘글리시리제이트",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 16,
+    "note": "감초 유래 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드록시프로필트라이모늄하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 15,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아시아티코사이드",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 14,
+    "note": "병풀 유래 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아스코빅애씨드",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [
+      "산 성분(자극 가능)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 14,
+    "note": "순수 비타민C. 고농도일 때 따가움 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "시어버터",
+    "effect_tags": [
+      "보습",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 13,
+    "note": "고보습 식물성 버터",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "포타슘하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 13,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "자일리톨",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 13,
+    "note": "당알코올 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "마데카식애씨드",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 13,
+    "note": "병풀 유래 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐디엔에이",
+    "effect_tags": [
+      "진정",
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 13,
+    "note": "PDRN 계열. 진정·피부 컨디션 회복",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "향료",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 13,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "토코페릴아세테이트",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 13,
+    "note": "비타민E 유도체",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "트레할로오스",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 13,
+    "note": "당류 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아시아틱애씨드",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 12,
+    "note": "병풀 유래 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "글루타티온",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 12,
+    "note": "항산화·톤 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "글루코노락톤",
+    "effect_tags": [
+      "각질",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 11,
+    "note": "PHA. 가장 순한 각질 케어 산",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "피토스테롤",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 10,
+    "note": "장벽 지질 보조",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "올리브오일",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 10,
+    "note": "식물성 오일",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "병풀잎추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 9,
+    "note": "병풀(시카) 계열 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "피토스핑고신",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 9,
+    "note": "세라마이드 전구체",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸헥사펩타이드-8",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 9,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "카퍼트라이펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 9,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드롤라이즈드콜라겐",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 8,
+    "note": "피부 표면 보습막 형성",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "약모밀추출물",
+    "effect_tags": [
+      "진정",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 8,
+    "note": "어성초 계열. 진정·트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "호호바씨오일",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 8,
+    "note": "피지와 유사한 식물성 오일",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "베타-카로틴",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 8,
+    "note": "프로비타민A",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "3-O-에틸아스코빅애씨드",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "미백",
+    "weight": 1.0,
+    "product_count": 8,
+    "note": "안정화 비타민C. 미백 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "징크피씨에이",
+    "effect_tags": [
+      "피지·모공",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 8,
+    "note": "아연 성분. 피지 조절",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일트라이펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 7,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일펜타펩타이드-4",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 7,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "황금추출물",
+    "effect_tags": [
+      "진정",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 7,
+    "note": "진정·항산화",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "리날룰",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 7,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "리모넨",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 7,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아이리쉬모스추출물",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 7,
+    "note": "해조류 유래 보습",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일테트라펩타이드-7",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 6,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "미리스토일/팔미토일옥소스테아라마이드/아라카마이드엠이에이",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 6,
+    "note": "유사 세라마이드",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "비사보롤",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 6,
+    "note": "캐모마일 유래 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "유비퀴논",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 6,
+    "note": "코엔자임Q10",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아스코빌글루코사이드",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "미백",
+    "weight": 1.0,
+    "product_count": 6,
+    "note": "안정화 비타민C. 미백 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "마카다미아씨오일",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 0.3,
+    "product_count": 6,
+    "note": "식물성 오일",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "다이메틸실란올하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 6,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일헥사펩타이드-12",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "엑토인",
+    "effect_tags": [
+      "보습",
+      "진정",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "외부 자극으로부터 피부 보호",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "티트리잎추출물",
+    "effect_tags": [
+      "트러블",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "티트리 계열. 트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "세라마이드에이피",
+    "effect_tags": [
+      "장벽",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "세라마이드 계열. 피부 장벽 핵심 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "세라마이드이오피",
+    "effect_tags": [
+      "장벽",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "세라마이드 계열. 피부 장벽 핵심 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐하이알루로네이트다이메틸실란올",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐피씨에이",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "천연보습인자(NMF) 구성 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "살리실릭애씨드",
+    "effect_tags": [
+      "각질",
+      "피지·모공",
+      "트러블"
+    ],
+    "caution_tags": [
+      "산 성분(자극 가능)"
+    ],
+    "is_functional": true,
+    "functional_type": "여드름성 피부 완화(인체세정용 제품에 한함)",
+    "weight": 1.0,
+    "product_count": 5,
+    "note": "BHA. 모공 속 각질·피지 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "스핑고리피드",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "장벽 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "자일리틸글루코사이드",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "안하이드로자일리톨",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "티트리잎수",
+    "effect_tags": [
+      "트러블",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "티트리 계열. 트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "노나펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "다이펩타이드다이아미노부티로일벤질아마이드다이아세테이트",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "트라이펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "헥사펩타이드-9",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "티옥틱애씨드",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "알파리포산",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "트라넥사믹애씨드",
+    "effect_tags": [
+      "미백·잡티"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "기미·잡티 케어 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드록시에틸우레아",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "끈적임 적은 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "바이오사카라이드검-1",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "보습·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐아스코빌포스페이트",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "안정화 비타민C",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "페룰릭애씨드",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "비타민C·E와 함께 쓰면 안정성 보조",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "세라마이드엔에스",
+    "effect_tags": [
+      "장벽",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "세라마이드 계열. 피부 장벽 핵심 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "세라마이드에이에스",
+    "effect_tags": [
+      "장벽",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "세라마이드 계열. 피부 장벽 핵심 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알파-알부틴",
+    "effect_tags": [
+      "미백·잡티"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "알부틴 유도체(고시 원료는 알부틴)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "라벤더오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "카프릴로일살리실릭애씨드",
+    "effect_tags": [
+      "각질",
+      "트러블"
+    ],
+    "caution_tags": [
+      "산 성분(자극 가능)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "LHA. BHA 유도체",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "녹차추출물",
+    "effect_tags": [
+      "진정",
+      "항산화",
+      "피지·모공"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "카테킨 함유. 항산화·피지 조절 보조",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드록시피나콜론레티노에이트",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [
+      "레티노이드(자극·광민감)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "레티노이드 계열",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "레티놀",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [
+      "레티노이드(자극·광민감)"
+    ],
+    "is_functional": true,
+    "functional_type": "주름개선",
+    "weight": 1.0,
+    "product_count": 4,
+    "note": "주름개선 기능성 고시 원료. 저녁 사용, 낮에는 자외선 차단",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "징크글루코네이트",
+    "effect_tags": [
+      "진정",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "아연 성분. 진정·트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "병풀잎수",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "병풀(시카) 계열 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일트라이펩타이드-8",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일트라이펩타이드-5",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "펜타펩타이드-3",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "올리고펩타이드-2",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸다이펩타이드-1세틸에스터",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "바쿠치올",
+    "effect_tags": [
+      "주름·탄력",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "식물성 레티놀 대안 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "스페인감초뿌리추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "피씨에이",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "천연보습인자(NMF) 구성 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "헥실신남알",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "시트로넬올",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "감초추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "티트리추출물",
+    "effect_tags": [
+      "트러블",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "티트리 계열. 트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "티트리꽃/잎/줄기추출물",
+    "effect_tags": [
+      "트러블",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "티트리 계열. 트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "티트리잎오일",
+    "effect_tags": [
+      "트러블",
+      "진정"
+    ],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "티트리 계열. 트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "쑥잎추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드롤라이즈드디엔에이",
+    "effect_tags": [
+      "진정",
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "PDRN 계열",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "멕시칸주니퍼오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "센티드제라늄꽃오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "오렌지껍질오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "식물성스쿠알란",
+    "effect_tags": [
+      "보습",
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "피부 유사 오일",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "자작나무수액",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "보습",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "글리세릴글루코사이드",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "폴리글루타믹애씨드",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "수분 유지 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "감초뿌리추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "4-터피네올",
+    "effect_tags": [
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "티트리 오일의 주요 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸테트라펩타이드-11",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알부틴",
+    "effect_tags": [
+      "미백·잡티"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "미백",
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "미백 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "글라이콜릭애씨드",
+    "effect_tags": [
+      "각질"
+    ],
+    "caution_tags": [
+      "산 성분(자극 가능)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 3,
+    "note": "AHA. 각질 제거",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드록시프로필비스팔미타마이드엠이에이",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "유사 세라마이드",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "병풀꽃/잎/줄기추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "병풀(시카) 계열 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "병풀뿌리추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "병풀(시카) 계열 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "녹차수",
+    "effect_tags": [
+      "진정",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "항산화·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸테트라펩타이드-9",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸테트라펩타이드-5",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸헥사펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "세틸-피지하이드록시에틸팔미타마이드",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "유사 세라마이드",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "만델릭애씨드",
+    "effect_tags": [
+      "각질"
+    ],
+    "caution_tags": [
+      "산 성분(자극 가능)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "AHA. 분자가 커서 비교적 순함",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드록시시트로넬알",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐헤파린",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "광곽향오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "살비아오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "캐모마일꽃오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "캐모마일꽃추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "제라니올",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "올리고펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "베르가모트오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "레몬껍질오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "불가리스쑥오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "바질오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "베타인살리실레이트",
+    "effect_tags": [
+      "각질",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "순한 BHA 대체 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "라반딘오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "쇠비름추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "레틴알",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [
+      "레티노이드(자극·광민감)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "레티놀보다 한 단계 활성화된 형태",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "약모밀꽃/잎/줄기수",
+    "effect_tags": [
+      "진정",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "어성초 계열. 진정·트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "약모밀소포",
+    "effect_tags": [
+      "진정",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "어성초 계열. 진정·트러블 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "코직애씨드",
+    "effect_tags": [
+      "미백·잡티"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "톤 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알로에베라잎추출물",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "보습·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "우레아",
+    "effect_tags": [
+      "보습",
+      "각질"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "보습. 고농도에서는 각질 연화",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "프로테아제",
+    "effect_tags": [
+      "각질"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "효소 각질 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "파파인",
+    "effect_tags": [
+      "각질"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 2,
+    "note": "파파야 효소. 각질 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "레스베라트롤",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "항산화",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드록시데실유비퀴논",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "코엔자임Q10 유도체",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "에피갈로카테킨갈레이트",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "녹차 카테킨",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "헥실레조시놀",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "톤 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "벤질벤조에이트",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알지닌/라이신폴리펩타이드",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "마트리카리아꽃추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "캐모마일 계열 진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아스코빅애씨드폴리펩타이드",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "팔미토일팔미타마이드엠이에이",
+    "effect_tags": [
+      "장벽",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "유사 세라마이드(PEA 계열)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알파-비사보롤",
+    "effect_tags": [
+      "진정",
+      "미백·잡티"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "미백",
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "진정. 미백 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "다이하이드록시아이소프로필팔모일팜아마이드",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "유사 세라마이드",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "비스-카프릴로일옥시팔미타미도아이소프로판올",
+    "effect_tags": [
+      "장벽"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "유사 세라마이드",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소두구씨오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "콘민트오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아세틸헵타펩타이드-4",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐카복시메틸베타-글루칸",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "베타-글루칸 유도체",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "달팽이점액여과물",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "에탄올",
+    "effect_tags": [],
+    "caution_tags": [
+      "알코올"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "휘발성 알코올. 건조·자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "벤질살리실레이트",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "벤질알코올",
+    "effect_tags": [],
+    "caution_tags": [
+      "향료(알레르기 유발)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "알레르기 유발 가능 향료 성분 (식약처 표시 의무 대상)",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "에스에이치-폴리펩타이드-69",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "헥사펩타이드-11",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "올리고펩타이드-3",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "귀리펩타이드",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "일랑일랑꽃오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "사카라이드아이소머레이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습 지속 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "플로레틴",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "항산화",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "연필향나무오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "로즈마리잎오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "데카펩타이드-4",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "벼에스에이치-올리고펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아텔로콜라겐",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "풀러린",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "항산화",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "에스에이치-올리고펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "에스에이치-폴리펩타이드-1",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "구아이아줄렌",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "캐모마일 유래 진정 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "발삼아미리스껍질오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "변성알코올",
+    "effect_tags": [],
+    "caution_tags": [
+      "알코올"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "휘발성 알코올. 건조·자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "베티버뿌리오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "후추열매오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "생강오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "육계잎오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "다마스크장미꽃오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "에스에이치-폴리펩타이드-121",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "올리고펩타이드-68",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "제로틴/하이드롤라이즈드디엔에이",
+    "effect_tags": [
+      "진정",
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "PDRN 계열",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알로에베라잎즙",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "프로폴리스추출물",
+    "effect_tags": [
+      "진정",
+      "트러블"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "진정·트러블 케어 보조",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아스코빌팔미테이트",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "지용성 비타민C",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "아스코빌테트라이소팔미테이트",
+    "effect_tags": [
+      "미백·잡티",
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": true,
+    "functional_type": "미백",
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "지용성 비타민C. 미백 기능성 고시 원료",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "토코트라이엔올",
+    "effect_tags": [
+      "항산화"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "비타민E 계열",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이알루로닉애씨드/하이드롤라이즈드콜라겐크로스폴리머",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "올리고펩타이드-29",
+    "effect_tags": [
+      "주름·탄력"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "펩타이드 계열. 탄력 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "알로에베라잎수",
+    "effect_tags": [
+      "보습",
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습·진정",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "하이드롤라이즈드칼슘하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐설페이티드하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐스테아로일하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "소듐올레오일하이알루로네이트",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "히알루론산 계열 보습 성분",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "유칼립투스잎오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "락틱애씨드",
+    "effect_tags": [
+      "각질",
+      "보습"
+    ],
+    "caution_tags": [
+      "산 성분(자극 가능)"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "AHA. 비교적 순한 각질 케어",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "엘라스틴",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "콜라겐추출물",
+    "effect_tags": [
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "보습",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "레몬머틀잎오일",
+    "effect_tags": [],
+    "caution_tags": [
+      "에센셜오일"
+    ],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "식물 정유. 민감 피부는 자극 가능",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "효모/세라마이드엔피발효추출여과물",
+    "effect_tags": [
+      "장벽",
+      "보습"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "세라마이드 계열. 피부 장벽 핵심 지질",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "귀리커넬추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "진정·가려움 완화",
+    "review_status": "AI초안-검수필요"
+  },
+  {
+    "name": "오이열매추출물",
+    "effect_tags": [
+      "진정"
+    ],
+    "caution_tags": [],
+    "is_functional": false,
+    "functional_type": null,
+    "weight": 1.0,
+    "product_count": 1,
+    "note": "진정",
+    "review_status": "AI초안-검수필요"
+  }
+]

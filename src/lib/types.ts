@@ -1,0 +1,146 @@
+export const EFFECT_TAGS = [
+  "보습",
+  "장벽",
+  "진정",
+  "미백·잡티",
+  "주름·탄력",
+  "각질",
+  "피지·모공",
+  "트러블",
+  "항산화",
+] as const;
+
+export const CAUTION_TAGS = [
+  "향료(알레르기 유발)",
+  "에센셜오일",
+  "알코올",
+  "산 성분(자극 가능)",
+  "레티노이드(자극·광민감)",
+] as const;
+
+export type EffectTag = (typeof EFFECT_TAGS)[number];
+export type CautionTag = (typeof CAUTION_TAGS)[number];
+
+export type Category = "스킨/토너" | "에센스/세럼/앰플" | "로션/크림" | "기타";
+
+export type SkinType = "건성" | "지성" | "수부지" | "복합성" | "민감성";
+
+export type Concern = "여드름·트러블" | "미백·잡티" | "모공·피지" | "주름·탄력" | "건조·장벽" | "진정";
+
+/** 제품 안의 성분 하나 */
+export interface ProductIngredient {
+  order: number; // 배합 순서 (1부터)
+  name: string; // 정리된 이름 (함량 포함 가능)
+  key: string; // 사전 매칭용 이름 (함량 제외)
+}
+
+/** products.json 한 줄 */
+export interface Product {
+  id: string;
+  brand: string;
+  name: string;
+  category: Category;
+  texture: string | null;
+  volume: string | null;
+  price: number | null;
+  oliveyoung_url: string;
+  ingredients_raw: string | null;
+  ingredients: ProductIngredient[];
+  ingredient_count: number;
+  source: string;
+  status: "approved" | "needs_ingredients";
+  verified_at: string | null;
+}
+
+/** ingredients.json 한 줄 */
+export interface DictEntry {
+  name: string;
+  effect_tags: EffectTag[];
+  caution_tags: CautionTag[];
+  is_functional: boolean;
+  functional_type: string | null;
+  weight: number;
+  product_count: number;
+  note: string;
+  review_status: string;
+}
+
+/** 브라우저에 저장하는 피부 정보 */
+export interface SkinProfile {
+  skinType: SkinType;
+  concerns: Concern[];
+  updatedAt: string;
+}
+
+/** 내 화장대에 담긴 제품 */
+export type ShelfItem =
+  | { type: "db"; id: string; brand: string; name: string; category: Category; addedAt: string }
+  | {
+      type: "custom";
+      id: string; // custom-로 시작
+      brand: string;
+      name: string;
+      category: Category;
+      ingredientsRaw: string;
+      ingredients: ProductIngredient[];
+      addedAt: string;
+    };
+
+/** 검색 결과로 내려주는 가벼운 제품 정보 */
+export interface ProductSummary {
+  id: string;
+  brand: string;
+  name: string;
+  category: Category;
+}
+
+/** 전성분 분석 결과 */
+export interface IngredientAnalysis {
+  ingredients: ProductIngredient[];
+  matched: Array<ProductIngredient & { entry: DictEntry }>;
+  effectTags: EffectTag[];
+  cautionTags: CautionTag[];
+  functional: string[];
+  unmatchedCount: number;
+  notes: string[]; // 정리 과정에서 처리한 내용 (세트 구성품 제거 등)
+}
+
+/** 추천 이유 한 줄 */
+export interface Reason {
+  ingredient: string;
+  order: number;
+  tags: EffectTag[];
+}
+
+export interface Recommendation {
+  product: ProductSummary;
+  score: number;
+  reasons: Reason[];
+  cautions: CautionTag[];
+  fills: EffectTag[]; // 내 화장대에 부족한 효과 중 채워주는 것
+}
+
+export interface ShelfAnalysis {
+  productCount: number;
+  levels: Record<EffectTag, number>; // 0~3
+  missing: EffectTag[];
+  overlaps: Array<{ ingredient: string; products: string[] }>;
+  warnings: string[];
+  cautions: Array<{ tag: CautionTag; products: string[] }>;
+}
+
+export interface RecommendResponse {
+  shelf: ShelfAnalysis;
+  owned: Recommendation[];
+  concern: Recommendation[];
+}
+
+/** 추천 API 요청 본문 */
+export interface RecommendRequest {
+  skinType: SkinType;
+  concerns: Concern[];
+  shelf: Array<
+    | { type: "db"; id: string }
+    | { type: "custom"; name: string; category: Category; ingredients: ProductIngredient[] }
+  >;
+}
