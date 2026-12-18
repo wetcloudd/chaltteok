@@ -19,6 +19,9 @@ export async function POST(request: Request) {
     return Response.json({ error: "피부타입과 고민을 먼저 선택해 주세요." }, { status: 400 });
   }
   const shelf = Array.isArray(body.shelf) ? body.shelf.slice(0, MAX_SHELF) : [];
+  const excludeIds = Array.isArray(body.excludeIds)
+    ? body.excludeIds.filter((id): id is string => typeof id === "string").slice(0, MAX_SHELF)
+    : [];
 
-  return Response.json(recommend({ skinType: body.skinType, concerns, shelf }));
+  return Response.json(recommend({ skinType: body.skinType, concerns, shelf, excludeIds }));
 }

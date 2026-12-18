@@ -5,6 +5,7 @@
  */
 import { approvedProducts, getProduct, lookupIngredient, toSummary } from "./data";
 import { effectStrength, toLevel } from "./analyze";
+import { getCautionDetail, getIngredientDetails } from "./details";
 import { CONCERN_TAGS, orderWeight, RESULT_LIMIT, SKIN_TYPE_PENALTY, TAG_CAP } from "./constants";
 import { EFFECT_TAGS } from "./types";
 import type {
@@ -193,7 +194,8 @@ export function recommend(req: RecommendRequest): RecommendResponse {
 
   const weights = concernWeights(concerns);
   const penalties = SKIN_TYPE_PENALTY[skinType] ?? {};
-  const ownedIds = new Set(shelf.map((s) => s.id).filter(Boolean));
+  // 조합 선택으로 일부만 분석하더라도, 이미 가진 제품은 모두 추천에서 뺀다
+  const ownedIds = new Set([...shelf.map((s) => s.id).filter(Boolean), ...(req.excludeIds ?? [])]);
   const candidates = approvedProducts.filter((p) => !ownedIds.has(p.id));
 
   // 탭 1: 내 화장대 보완 — 부족한 효과를 채우는 제품에 가산점, 이미 있는 카테고리는 감점
@@ -204,5 +206,26 @@ export function recommend(req: RecommendRequest): RecommendResponse {
   // 탭 2: 고민별 — 고민 효과와 주의 성분만으로
   const concern = rank(candidates.map((p) => scoreProduct(p, { weights, penalties })));
 
-  return { shelf: shelfAnalysis, owned, concern };
+  // 화면에 나오는 성분의 상세 설명을 함께 내려준다
+  const shownIngredients = [
+    ...[...owned, ...concern].flatMap((r) => r.reasons.map((x) => x.ingredient)),
+    ...shelfAnalysis.overlaps.map((o) => o.ingredient),
+  ];
+  const shownCautions = new Set([
+    ...[...owned, ...concern].flatMap((r) => r.cautions),
+    ...shelfAnalysis.cautions.map((c) => c.tag),
+  ]);
+  const cautionDetails: RecommendResponse["cautionDetails"] = {};
+  for (const tag of shownCautions) {
+    const text = getCautionDetail(tag);
+    if (text) cautionDetails[tag] = text;
+  }
+
+  return {
+    shelf: shelfAnalysis,
+    owned,
+    concern,
+    details: getIngredientDetails(shownIngredients),
+    cautionDetails,
+  };
 }

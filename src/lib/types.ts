@@ -1,3 +1,6 @@
+import type { Highlight } from "./concentration";
+export type { Highlight } from "./concentration";
+
 export const EFFECT_TAGS = [
   "보습",
   "장벽",
@@ -44,6 +47,8 @@ export interface Product {
   volume: string | null;
   price: number | null;
   oliveyoung_url: string;
+  /** 제품 이미지. public/products/{id}.jpg 처럼 앱 안의 경로 또는 사용 허락을 받은 이미지 주소 */
+  image_url?: string | null;
   ingredients_raw: string | null;
   ingredients: ProductIngredient[];
   ingredient_count: number;
@@ -74,7 +79,16 @@ export interface SkinProfile {
 
 /** 내 화장대에 담긴 제품 */
 export type ShelfItem =
-  | { type: "db"; id: string; brand: string; name: string; category: Category; addedAt: string }
+  | {
+      type: "db";
+      id: string;
+      brand: string;
+      name: string;
+      category: Category;
+      imageUrl?: string | null;
+      highlights?: Highlight[];
+      addedAt: string;
+    }
   | {
       type: "custom";
       id: string; // custom-로 시작
@@ -92,6 +106,8 @@ export interface ProductSummary {
   brand: string;
   name: string;
   category: Category;
+  imageUrl: string | null;
+  highlights: Highlight[];
 }
 
 /** 전성분 분석 결과 */
@@ -103,6 +119,16 @@ export interface IngredientAnalysis {
   functional: string[];
   unmatchedCount: number;
   notes: string[]; // 정리 과정에서 처리한 내용 (세트 구성품 제거 등)
+}
+
+/** 성분 상세 설명 */
+export interface IngredientDetail {
+  name: string;
+  source: "ingredient" | "family" | "dictionary"; // 개별 설명 / 같은 계열 설명 / 사전 메모
+  title: string; // 한 줄 정체: "비타민 B3의 한 종류예요."
+  description: string | null; // 효과 설명
+  tip: string | null; // 사용 팁
+  caution: string | null; // 주의
 }
 
 /** 추천 이유 한 줄 */
@@ -133,12 +159,16 @@ export interface RecommendResponse {
   shelf: ShelfAnalysis;
   owned: Recommendation[];
   concern: Recommendation[];
+  details: Record<string, IngredientDetail>; // 추천 이유·겹치는 성분에 나온 성분 설명
+  cautionDetails: Partial<Record<CautionTag, string>>;
 }
 
 /** 추천 API 요청 본문 */
 export interface RecommendRequest {
   skinType: SkinType;
   concerns: Concern[];
+  /** 추천에서 뺄 제품 (내 화장대 전체). shelf는 분석할 조합만 보낸다 */
+  excludeIds?: string[];
   shelf: Array<
     | { type: "db"; id: string }
     | { type: "custom"; name: string; category: Category; ingredients: ProductIngredient[] }

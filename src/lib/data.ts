@@ -4,6 +4,7 @@
  */
 import productsJson from "@/data/products.json";
 import ingredientsJson from "@/data/ingredients.json";
+import { findHighlights } from "./concentration";
 import type { DictEntry, Product, ProductSummary } from "./types";
 
 export const products = productsJson as Product[];
@@ -24,7 +25,14 @@ export function lookupIngredient(key: string): DictEntry | undefined {
 }
 
 export function toSummary(p: Product): ProductSummary {
-  return { id: p.id, brand: p.brand, name: p.name, category: p.category };
+  return {
+    id: p.id,
+    brand: p.brand,
+    name: p.name,
+    category: p.category,
+    imageUrl: p.image_url ?? null,
+    highlights: findHighlights(p.ingredients, p.name),
+  };
 }
 
 /** 공백·대소문자 무시하고 브랜드+제품명에서 검색 */

@@ -2,12 +2,16 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BottomBar, Button } from "@/components/Button";
-import { SelectChip } from "@/components/Chip";
-import { PageTitle } from "@/components/PageTitle";
+import { BottomBar } from "@/components/BottomBar";
+import { PageHeader } from "@/components/PageHeader";
+import { Button } from "@/components/ui/button";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Toggle } from "@/components/ui/toggle";
+import { Check } from "@/components/icons";
 import { CONCERNS, MAX_CONCERNS, SKIN_TYPES } from "@/lib/constants";
 import { setUserProps, track } from "@/lib/analytics";
 import { saveProfile, useProfile } from "@/lib/storage";
+import { cn } from "@/lib/utils";
 import type { Concern, SkinProfile, SkinType } from "@/lib/types";
 
 export function OnboardingFlow() {
@@ -23,10 +27,10 @@ function Steps({ initial }: { initial: SkinProfile | null }) {
   const [skinType, setSkinType] = useState<SkinType | null>(initial?.skinType ?? null);
   const [concerns, setConcerns] = useState<Concern[]>(initial?.concerns ?? []);
 
-  const toggleConcern = (c: Concern) => {
+  const toggleConcern = (c: Concern, on: boolean) => {
     setConcerns((prev) => {
-      if (prev.includes(c)) return prev.filter((x) => x !== c);
-      if (prev.length >= MAX_CONCERNS) return prev;
+      if (!on) return prev.filter((x) => x !== c);
+      if (prev.length >= MAX_CONCERNS || prev.includes(c)) return prev;
       return [...prev, c];
     });
   };
@@ -48,71 +52,70 @@ function Steps({ initial }: { initial: SkinProfile | null }) {
 
   return (
     <>
-      <div className="mb-6 flex gap-1.5" aria-label={`2단계 중 ${step}단계`}>
+      <div className="mb-7 flex gap-1.5" aria-label={`2단계 중 ${step}단계`}>
         {[1, 2].map((i) => (
-          <span key={i} className={`h-1 flex-1 rounded-full ${i <= step ? "bg-brand" : "bg-line"}`} />
+          <span key={i} className={cn("h-1 flex-1 rounded-full", i <= step ? "bg-primary" : "bg-secondary")} />
         ))}
       </div>
 
       {step === 1 ? (
         <>
-          <PageTitle eyebrow="1 / 2" title="피부타입이 어떻게 되나요?" description="가장 가까운 하나를 골라주세요." />
-          <div className="space-y-2.5">
+          <PageHeader eyebrow="1 / 2" title="피부타입이 어떻게 되나요?" description="가장 가까운 하나를 골라주세요." />
+          <RadioGroup value={skinType ?? ""} onValueChange={(v) => setSkinType(v as SkinType)} aria-label="피부타입">
             {SKIN_TYPES.map((s) => {
               const selected = skinType === s.value;
               return (
-                <button
+                <label
                   key={s.value}
-                  type="button"
-                  aria-pressed={selected}
-                  onClick={() => setSkinType(s.value)}
-                  className={`flex w-full items-center justify-between rounded-[12px] border px-4 py-3.5 text-left transition-colors ${
-                    selected ? "border-brand bg-brand-soft" : "border-line hover:bg-soft"
-                  }`}
+                  className={cn(
+                    "flex cursor-pointer items-center gap-4 rounded-lg border px-4 py-4 transition-colors",
+                    selected ? "border-primary bg-primary-soft" : "border-border hover:bg-muted",
+                  )}
                 >
-                  <span>
-                    <span className={`block font-semibold ${selected ? "text-brand-strong" : ""}`}>{s.value}</span>
-                    <span className="mt-0.5 block text-[13px] text-sub">{s.description}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className={cn("block text-[16px] font-semibold", selected && "text-primary")}>{s.value}</span>
+                    <span className="mt-0.5 block text-[14px] text-label-alternative">{s.description}</span>
                   </span>
-                  <span
-                    className={`h-5 w-5 shrink-0 rounded-full border-2 ${selected ? "border-brand bg-brand shadow-[inset_0_0_0_3px_white]" : "border-line"}`}
-                  />
-                </button>
+                  <RadioGroupItem value={s.value} aria-label={s.value} />
+                </label>
               );
             })}
-          </div>
+          </RadioGroup>
           <BottomBar>
-            <Button onClick={goNext} disabled={!skinType}>
+            <Button className="w-full" onClick={goNext} disabled={!skinType}>
               다음
             </Button>
           </BottomBar>
         </>
       ) : (
         <>
-          <PageTitle
+          <PageHeader
             eyebrow="2 / 2"
             title="요즘 가장 신경 쓰이는 피부 고민은?"
             description={`최대 ${MAX_CONCERNS}개까지 고를 수 있어요.`}
           />
           <div className="flex flex-wrap gap-2">
-            {CONCERNS.map((c) => (
-              <SelectChip
-                key={c}
-                selected={concerns.includes(c)}
-                onClick={() => toggleConcern(c)}
-                disabled={!concerns.includes(c) && concerns.length >= MAX_CONCERNS}
-                className="disabled:opacity-40"
-              >
-                {c}
-              </SelectChip>
-            ))}
+            {CONCERNS.map((c) => {
+              const on = concerns.includes(c);
+              return (
+                <Toggle
+                  key={c}
+                  pressed={on}
+                  onPressedChange={(next) => toggleConcern(c, next)}
+                  disabled={!on && concerns.length >= MAX_CONCERNS}
+                >
+                  {on && <Check />}
+                  {c}
+                </Toggle>
+              );
+            })}
           </div>
-          <p className="mt-4 text-[13px] text-faint">
+          <p className="mt-4 text-[14px] text-label-assistive">
             {concerns.length}/{MAX_CONCERNS} 선택됨
           </p>
           <BottomBar>
             <div className="flex gap-2">
-              <Button variant="secondary" className="flex-1" onClick={() => setStep(1)}>
+              <Button variant="outline" className="flex-1" onClick={() => setStep(1)}>
                 이전
               </Button>
               <Button className="flex-[2]" onClick={finish} disabled={concerns.length === 0}>

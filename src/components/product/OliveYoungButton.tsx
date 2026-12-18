@@ -1,7 +1,9 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { BottomBar } from "@/components/Button";
+import { ArrowSquareOut } from "@/components/icons";
+import { BottomBar } from "@/components/BottomBar";
+import { Button } from "@/components/ui/button";
 import { track } from "@/lib/analytics";
 
 export function OliveYoungButton({ productId, url }: { productId: string; url: string }) {
@@ -11,15 +13,17 @@ export function OliveYoungButton({ productId, url }: { productId: string; url: s
 
   return (
     <BottomBar>
-      <a
-        href={url}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={() => track("oliveyoung_clicked", { product_id: productId, rank, tab })}
-        className="inline-flex h-12 w-full items-center justify-center rounded-[12px] bg-brand px-5 text-[15px] font-semibold text-white hover:bg-brand-strong"
-      >
-        올리브영에서 보기 ↗
-      </a>
+      <Button className="w-full" asChild>
+        <a
+          href={url}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track("oliveyoung_clicked", { product_id: productId, rank, tab })}
+        >
+          올리브영에서 보기
+          <ArrowSquareOut />
+        </a>
+      </Button>
     </BottomBar>
   );
 }

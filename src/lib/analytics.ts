@@ -22,7 +22,12 @@ export type EventName =
   | "custom_product_added"
   | "recommendation_viewed"
   | "product_detail_viewed"
-  | "oliveyoung_clicked";
+  | "oliveyoung_clicked"
+  | "ingredient_detail_opened"
+  | "combination_changed"
+  | "feedback_rated"
+  | "feedback_submitted"
+  | "product_submitted";
 
 const TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
 const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_API_HOST; // EU 프로젝트면 https://api-eu.mixpanel.com

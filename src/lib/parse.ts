@@ -128,9 +128,17 @@ export function cleanIngredient(name: string): string {
   return ALIASES[s.toLowerCase()] ?? ALIASES[s] ?? s;
 }
 
+/** 같은 성분의 다른 표기 → 사전에 있는 이름 (표시 이름은 그대로 둔다) */
+const KEY_ALIASES: Record<string, string> = {
+  덱스판테놀: "판테놀",
+  "디-판테놀": "판테놀",
+  "D-판테놀": "판테놀",
+};
+
 /** 괄호 속 함량만 뗀 매칭용 이름. '하이드로제네이티드폴리(C6-14올레핀)'은 그대로 둔다 */
 export function baseName(name: string): string {
-  return name.replace(/\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)/gi, "").trim();
+  const base = name.replace(/\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)/gi, "").trim();
+  return KEY_ALIASES[base] ?? base;
 }
 
 export function parseIngredients(raw: string): ParseResult {

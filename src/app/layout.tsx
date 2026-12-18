@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
-import { ShelfLink } from "@/components/ShelfLink";
+import { AppHeader } from "@/components/AppHeader";
+// Pretendard는 npm 패키지로 함께 배포 (외부 CDN에 의존하지 않음)
+import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -17,21 +18,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko">
-      <head>
-        <link
-          rel="stylesheet"
-          href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
-        />
-      </head>
-      <body className="min-h-dvh antialiased">
+      <body className="min-h-dvh">
         <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col">
-          <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-line bg-white/95 px-5 backdrop-blur">
-            <Link href="/" className="text-[19px] font-bold tracking-tight">
-              찰떡<span className="text-brand">.</span>
-            </Link>
-            <ShelfLink />
-          </header>
-          <main className="flex flex-1 flex-col px-5 pb-28 pt-6">{children}</main>
+          <AppHeader />
+          <main className="flex flex-1 flex-col px-5 pb-32 pt-6">{children}</main>
         </div>
       </body>
     </html>

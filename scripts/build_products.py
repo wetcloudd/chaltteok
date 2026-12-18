@@ -33,7 +33,7 @@ KNOWN_BRANDS = [
 # 자주 나오는 오타 교정
 BRAND_FIXES = {"이아오페": "아이오페"}
 
-HEADER_KEYS = ["상품번호", "브랜드", "제품명", "카테고리", "URL", "제형", "용량", "가격", "전성분 원문", "확인일"]
+HEADER_KEYS = ["상품번호", "브랜드", "제품명", "카테고리", "URL", "제형", "용량", "가격", "전성분 원문", "확인일", "이미지"]
 
 
 def extract_goods_no(url: str) -> str:
@@ -138,10 +138,15 @@ def clean_ingredient(name: str) -> str:
     return ALIASES.get(s, s)
 
 
+# 같은 성분의 다른 표기 → 사전 이름 (src/lib/parse.ts 의 KEY_ALIASES 와 같게 유지)
+KEY_ALIASES = {"덱스판테놀": "판테놀", "디-판테놀": "판테놀", "D-판테놀": "판테놀"}
+
+
 def base_name(name: str) -> str:
     """빈도 집계·사전 매칭용: 괄호 속 함량만 뗀 이름.
     예: '나이아신아마이드(5%)' → '나이아신아마이드', '하이드로제네이티드폴리(C6-14올레핀)'은 그대로"""
-    return re.sub(r"\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)", "", name).strip()
+    base = re.sub(r"\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)", "", name).strip()
+    return KEY_ALIASES.get(base, base)
 
 
 def main(src: str) -> None:
@@ -220,6 +225,10 @@ def main(src: str) -> None:
             "volume": get("용량") or None,
             "price": int(price_digits) if price_digits else None,
             "oliveyoung_url": BASE_URL + goods_no,
+            # 이미지: 비워두면 public/products/{상품번호}.jpg 가 있을 때 자동으로 연결
+            "image_url": get("이미지") or (
+                f"/products/{goods_no}.jpg" if (Path(__file__).resolve().parent.parent / "public" / "products" / f"{goods_no}.jpg").exists() else None
+            ),
             "ingredients_raw": raw or None,
             "ingredients": ingredients,
             "ingredient_count": len(ingredients),
@@ -261,7 +270,7 @@ def main(src: str) -> None:
         for p in products:
             w.writerow([p["id"], p["brand"], p["name"], p["category"], p["oliveyoung_url"],
                         p["texture"] or "", p["volume"] or "", p["price"] or "",
-                        p["ingredients_raw"] or "", p["verified_at"] or ""])
+                        p["ingredients_raw"] or "", p["verified_at"] or "", p["image_url"] or ""])
 
     # 출력 4: 확인 리포트
     filled = sum(1 for p in products if p["ingredients"])
