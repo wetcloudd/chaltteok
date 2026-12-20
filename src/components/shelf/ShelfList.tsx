@@ -24,7 +24,7 @@ export function ShelfList({ items }: { items: ShelfItem[] }) {
         const highlights = item.type === "custom" ? findHighlights(item.ingredients, item.name) : (item.highlights ?? []);
         return (
           <li key={item.id} className="flex items-center gap-3 px-3 py-3">
-            <ProductImage src={item.type === "db" ? item.imageUrl : null} brand={item.brand || item.name} alt={item.name} size={48} />
+            <ProductImage src={item.type === "db" ? item.imageUrl : null} brand={item.brand || item.name} category={item.category} imageKey={item.name} alt={item.name} size={48} />
             <div className="min-w-0 flex-1">
               <p className="line-clamp-2 text-[15px] font-medium leading-snug">{item.name}</p>
               <div className="mt-1 flex flex-wrap gap-1">

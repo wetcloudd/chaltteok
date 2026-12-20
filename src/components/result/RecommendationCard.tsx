@@ -30,7 +30,7 @@ export function RecommendationCard({
     <li className="rounded-lg border border-border bg-card">
       <Link href={href} className="flex gap-4 p-4 pb-3">
         <div className="relative">
-          <ProductImage src={product.imageUrl} brand={product.brand} alt={product.name} size={88} />
+          <ProductImage src={product.imageUrl} brand={product.brand} category={product.category} imageKey={product.name} alt={product.name} size={88} />
           <span className="absolute left-1.5 top-1.5 rounded-[6px] bg-foreground px-1.5 text-[12px] font-bold leading-5 text-background">
             {rank}
           </span>

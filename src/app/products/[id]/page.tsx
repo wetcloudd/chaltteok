@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
   return (
     <>
       <div className="-mx-5 -mt-6 mb-6 flex justify-center bg-muted py-8">
-        <ProductImage src={summary.imageUrl} brand={product.brand} alt={product.name} size={160} className="bg-background" />
+        <ProductImage src={summary.imageUrl} brand={product.brand} category={product.category} imageKey={product.name} alt={product.name} size={160} className="bg-background" />
       </div>
 
       <p className="text-[14px] text-label-alternative">{product.brand}</p>

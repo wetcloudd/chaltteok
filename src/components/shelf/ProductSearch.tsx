@@ -101,7 +101,7 @@ export function ProductSearch() {
                 const isOwned = owned.has(p.id);
                 return (
                   <li key={p.id} className="flex items-center gap-3 px-3 py-3">
-                    <ProductImage src={p.imageUrl} brand={p.brand} alt={p.name} size={48} />
+                    <ProductImage src={p.imageUrl} brand={p.brand} category={p.category} imageKey={p.name} alt={p.name} size={48} />
                     <div className="min-w-0 flex-1">
                       <p className="line-clamp-2 text-[15px] font-medium leading-snug">{p.name}</p>
                       <div className="mt-1 flex flex-wrap gap-1">

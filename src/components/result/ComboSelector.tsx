@@ -69,6 +69,8 @@ export function ComboSelector({
                 <ProductImage
                   src={item.type === "db" ? item.imageUrl : null}
                   brand={item.brand || item.name}
+                  category={item.category}
+                  imageKey={item.name}
                   alt=""
                   size={36}
                   className={cn(!on && "opacity-50")}
