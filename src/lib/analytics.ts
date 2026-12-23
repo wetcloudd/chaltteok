@@ -30,7 +30,9 @@ export type EventName =
   | "product_submitted";
 
 const TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
-const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_API_HOST; // EU 프로젝트면 https://api-eu.mixpanel.com
+// 기본: 찰떡 도메인의 /ingest 로 보내고, next.config.ts 가 믹스패널로 넘긴다 (광고 차단 우회).
+// EU 프로젝트처럼 주소를 바꿔야 하면 NEXT_PUBLIC_MIXPANEL_API_HOST 로 덮어쓴다.
+const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_API_HOST;
 
 let client: Promise<OverridedMixpanel | null> | null = null;
 
@@ -42,7 +44,7 @@ function getClient(): Promise<OverridedMixpanel | null> {
         mixpanel.init(TOKEN, {
           track_pageview: "url-with-path",
           persistence: "localStorage",
-          ...(API_HOST ? { api_host: API_HOST } : {}),
+          api_host: API_HOST || `${window.location.origin}/ingest`,
         });
         return mixpanel;
       })
