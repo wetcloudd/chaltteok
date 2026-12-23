@@ -4,11 +4,25 @@
  */
 import type { ProductIngredient } from "./types";
 
+/** 전성분 맨 앞에 붙은 구성품 이름·안내 문구 (본품 성분은 그 뒤부터 시작) */
+const LEADING_LABELS: RegExp[] = [
+  /^\s*\[[^\]]{1,20}\]\s*/, // [토너] 정제수 / [보습올인원] 정제수
+  /^\s*\(\d제\)\s*/, // (1제) 정제수
+  /^[^,]{0,60}?\[전성분\]\s*/, // 본품ㅣ설화수 ... [전성분] 정제수
+  /^[^,]{0,60}?전성분\s*:\s*/, // 모이스춰 써지 ... 전성분 :정제수
+  /^\s*[*●]\s*[^,:]{1,40}?:\s*/, // * 에스네이처 아쿠아 스쿠알란 세럼 : 정제수
+  /^\s*-\s*[^,]{1,40}?\([^)]*ml[^)]*\)\s*/i, // - 마데카크림 타임리버스(50ml, 15ml) 정제수
+];
+
 /** 기획 세트에 함께 붙은 다른 구성품 성분의 시작 표시 */
 const SET_MARKERS: RegExp[] = [
+  /\s\(\d제\)/, // (2제) 정제수
+  /\s-\s*[가-힣][^,]{0,30}\(\d+\s*ml/, // - 마데카 크림(15ml) 정제수
   /\s\[[^\]]{1,40}\]/, // [세럼], [토너], [증정-...]
   /\s●/, // ● 인텐시브 크림 :
-  /\s[가-힣A-Za-z]{1,10}\s?:\s/, // 세럼 : / 카밍패드 :
+  /\s\*?\s*[가-힣A-Za-z0-9][가-힣A-Za-z0-9 ]{0,30}\s?:\s?/, // 세럼 : / 에스네이처 아쿠아 스쿠알란 수분크림 :
+  /\s*증정품\s*\d*\s*:/, // 증정품1: 설화수 윤조에센스
+  /\s-\s+[가-힣][^,]{0,20}(?:마스크|크림|세럼|토너|패드|앰플)/, // -  더마 마스크 정제수
   /\s\*(?:젤크림|크림|세럼|토너|마스크|패드)\s/, // *젤크림 정제수
   /\s-\s*(?:마스크|크림|세럼|토너|패드|앰플)\s/, // - 마스크 정제수
 ];
@@ -22,6 +36,8 @@ const FOOTNOTES: RegExp[] = [
   /\s\*CeraACT.*$/,
   /\(\*[^)]*\)/g,
   /\s\(BI [^)]*\)/g,
+  /\s\*[^,*]*™\s*$/,
+  /\*\s*PDRN\s*:[^,]*$/,
 ];
 
 /** 오타·줄바꿈으로 깨진 성분명 교정 */
@@ -50,7 +66,8 @@ export interface ParseResult {
 
 /** 세트 상품이면 첫 번째(본품) 성분만 남긴다 */
 function mainProductPart(raw: string): { text: string; cutLabel: string | null } {
-  const text = raw.trim().replace(/^"+|"+$/g, "").trim();
+  let text = raw.trim().replace(/^"+|"+$/g, "").trim();
+  for (const label of LEADING_LABELS) text = text.replace(label, "");
   let cutAt = text.length;
   let cutLabel: string | null = null;
   for (const pattern of SET_MARKERS) {
@@ -100,7 +117,7 @@ export function splitIngredients(raw: string): string[] {
     if (ch === "," && depth === 0) {
       const soFar = buf.trim();
       const rest = text.slice(i + 1, i + 5);
-      const isLocant = /^\d+(,\d+)*$/.test(soFar) && /^\d/.test(rest);
+      const isLocant = /^\d+(,\d+)*$/.test(soFar) && /^\s?\d/.test(rest); // '1, 2-헥산다이올'도
       const isThousands = /\d$/.test(soFar) && /^\d{3}(?!\d)/.test(rest);
       if (isLocant || isThousands) {
         buf += ch;
@@ -137,7 +154,10 @@ const KEY_ALIASES: Record<string, string> = {
 
 /** 괄호 속 함량만 뗀 매칭용 이름. '하이드로제네이티드폴리(C6-14올레핀)'은 그대로 둔다 */
 export function baseName(name: string): string {
-  const base = name.replace(/\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)/gi, "").trim();
+  const base = name
+    .replace(/\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)/gi, "")
+    .replace(/\d[\d,.]*(?:ppm|ppb|%)$/i, "") // '판테놀50,000ppm' → '판테놀'
+    .trim();
   return KEY_ALIASES[base] ?? base;
 }
 

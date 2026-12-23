@@ -36,6 +36,19 @@ BRAND_FIXES = {"이아오페": "아이오페"}
 HEADER_KEYS = ["상품번호", "브랜드", "제품명", "카테고리", "URL", "제형", "용량", "가격", "전성분 원문", "확인일", "이미지"]
 
 
+def display_name(name: str) -> str:
+    """화면에 보여줄 제품명: 올리브영 기획·증정 문구를 뗀다. 시트 원본은 그대로 둔다.
+    예: '[어워즈] 아비브 부활초 크림 75ml 더블 기획' → '아비브 부활초 크림 75ml'"""
+    s = re.sub(r"^(\[[^\]]*\]\s*)+", "", name)
+    s = re.sub(r"\s*\((?:\+|증정|[^)]*\+)[^)]*\)\s*$", "", s)        # (+리필 50ml), (80ml+40ml)
+    s = re.sub(r"\s*\((?:기획|단품|더블|리필|대용량)[^)]*\)", "", s)   # (기획/더블)
+    s = re.sub(r"\s(?:\d{4}\s)?어워즈(?=\s)", "", s)                  # 중간의 '어워즈'
+    for _ in range(3):
+        s = re.sub(r"\s*(?:\d{2,4}\s*)?(?:어워즈|더블|리필|한정|스페셜|기획/단품|기획|단품/?|1\+1|2입|택\s?1"
+                   r"|기획세트|세트|증정|홀리데이)(?:\s*기획)?\s*$", "", s)
+    return re.sub(r"\s*/\s*$", "", s).strip() or name
+
+
 def extract_goods_no(url: str) -> str:
     qs = parse_qs(urlparse(url.strip()).query)
     value = qs.get("goodsNo", [""])[0]
@@ -64,7 +77,7 @@ def split_ingredients(raw: str) -> list[str]:
             # '1,2-헥산다이올'(위치 번호)이나 '1,000'(천 단위)의 쉼표는 성분명의 일부
             so_far = "".join(buf).strip()
             rest = text[i + 1:i + 5]
-            is_locant = re.fullmatch(r"\d+(,\d+)*", so_far) and re.match(r"\d", rest)
+            is_locant = re.fullmatch(r"\d+(,\d+)*", so_far) and re.match(r"\s?\d", rest)  # '1, 2-헥산다이올'도
             is_thousands = so_far[-1:].isdigit() and re.match(r"\d{3}(?!\d)", rest)
             if is_locant or is_thousands:
                 buf.append(ch)
@@ -77,11 +90,25 @@ def split_ingredients(raw: str) -> list[str]:
     return [p for p in parts]
 
 
+# 전성분 맨 앞에 붙은 구성품 이름·안내 문구 (본품 성분은 그 뒤부터 시작)
+LEADING_LABELS = [
+    r"^\s*\[[^\]]{1,20}\]\s*",                              # [토너] 정제수 / [보습올인원] 정제수
+    r"^\s*\(\d제\)\s*",                                     # (1제) 정제수
+    r"^[^,]{0,60}?\[전성분\]\s*",                             # 본품ㅣ설화수 ... [전성분] 정제수
+    r"^[^,]{0,60}?전성분\s*:\s*",                             # 모이스춰 써지 ... 전성분 :정제수
+    r"^\s*[*●]\s*[^,:]{1,40}?:\s*",                          # * 에스네이처 아쿠아 스쿠알란 세럼 : 정제수
+    r"^\s*-\s*[^,]{1,40}?\([^)]*ml[^)]*\)\s*",               # - 마데카크림 타임리버스(50ml, 15ml) 정제수
+]
+
 # 기획 세트에 함께 붙은 다른 구성품 성분의 시작 표시
 SET_MARKERS = [
+    r"\s\(\d제\)",                                          # (2제) 정제수
+    r"\s-\s*[가-힣][^,]{0,30}\(\d+\s*ml",                     # - 마데카 크림(15ml) 정제수
     r"\s\[[^\]]{1,40}\]",                                   # [세럼], [토너], [증정-...]
     r"\s●",                                                    # ● 인텐시브 크림 :
-    r"\s[가-힣A-Za-z]{1,10}\s?:\s",                             # 세럼 : / 카밍패드 :
+    r"\s\*?\s*[가-힣A-Za-z0-9][가-힣A-Za-z0-9 ]{0,30}\s?:\s?",     # 세럼 : / 에스네이처 아쿠아 스쿠알란 수분크림 :
+    r"\s*증정품\s*\d*\s*:",                                    # 증정품1: 설화수 윤조에센스
+    r"\s-\s+[가-힣][^,]{0,20}(?:마스크|크림|세럼|토너|패드|앰플)",  # -  더마 마스크 정제수
     r"\s\*(?:젤크림|크림|세럼|토너|마스크|패드)\s",               # *젤크림 정제수
     r"\s-\s*(?:마스크|크림|세럼|토너|패드|앰플)\s",               # - 마스크 정제수
 ]
@@ -89,6 +116,7 @@ SET_MARKERS = [
 FOOTNOTES = [
     r"\s\*\s*레티놀 함량.*$", r"\*\s*\d+X\s.*$", r"\(순수레티놀[^)]*\)",
     r"\s히아루론산 총량.*$", r"\s\*CeraACT.*$", r"\(\*[^)]*\)", r"\s\(BI [^)]*\)",
+    r"\s\*[^,*]*™\s*$", r"\*\s*PDRN\s*:[^,]*$",
 ]
 # 오타·줄바꿈으로 깨진 성분명 교정
 ALIASES = {
@@ -103,6 +131,8 @@ ALIASES = {
 def main_product_part(raw: str) -> tuple[str, str | None]:
     """세트 상품이면 첫 번째(본품) 성분만 남긴다. (남긴 텍스트, 잘라낸 표시) 반환"""
     text = raw.strip().strip('"').strip()
+    for pat in LEADING_LABELS:
+        text = re.sub(pat, "", text, count=1, flags=re.I)
     cut_at, label = len(text), None
     for pat in SET_MARKERS:
         m = re.search(pat, text)
@@ -146,6 +176,7 @@ def base_name(name: str) -> str:
     """빈도 집계·사전 매칭용: 괄호 속 함량만 뗀 이름.
     예: '나이아신아마이드(5%)' → '나이아신아마이드', '하이드로제네이티드폴리(C6-14올레핀)'은 그대로"""
     base = re.sub(r"\([^)]*(?:ppm|ppb|%|IU|징크로서)[^)]*\)", "", name).strip()
+    base = re.sub(r"\d[\d,.]*(?:ppm|ppb|%)$", "", base).strip()   # '판테놀50,000ppm' → '판테놀'
     return KEY_ALIASES.get(base, base)
 
 
@@ -219,7 +250,7 @@ def main(src: str) -> None:
         products.append({
             "id": goods_no,
             "brand": brand,
-            "name": name,
+            "name": display_name(name),
             "category": get("카테고리"),
             "texture": get("제형") or None,
             "volume": get("용량") or None,

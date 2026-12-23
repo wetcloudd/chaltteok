@@ -71,7 +71,10 @@ export function findHighlights(ingredients: ProductIngredient[], productName = "
     if (!ing) continue;
     // 전성분에 함량이 적혀 있으면 그 값을 믿는다 (제품명보다 우선)
     const parens = (ing.name.match(/\([^)]*\)/g) ?? []).join(" ");
-    const labelValue = parens ? parsePercent(parens) : null;
+    // 괄호 없이 붙은 함량도 읽는다: '판테놀50,000ppm'
+    const tail = !parens && ing.name.startsWith(ing.key) ? ing.name.slice(ing.key.length) : "";
+    const labelText = parens || tail;
+    const labelValue = labelText ? parsePercent(labelText) : null;
     const value = labelValue ?? fromProductName(productName, rule);
     if (value === null || value < rule.threshold) continue;
     result.push({

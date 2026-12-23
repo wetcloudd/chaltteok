@@ -195,6 +195,8 @@ def pattern_tags(name: str):
         return E("트러블", "진정"), [], "티트리 계열. 트러블 케어"
     if name.startswith("약모밀"):
         return E("진정", "트러블"), [], "어성초 계열. 진정·트러블 케어"
+    if re.search(r"(?:비피다|락토바실러스|사카로마이세스|갈락토미세스).*발효", name):
+        return E("장벽", "보습"), [], "유산균·효모 발효 성분. 장벽·보습 케어"
     if "펩타이드" in name:
         return E("주름·탄력"), [], "펩타이드 계열. 탄력 케어"
     return None
