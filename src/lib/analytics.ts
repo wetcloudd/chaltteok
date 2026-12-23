@@ -30,9 +30,11 @@ export type EventName =
   | "product_submitted";
 
 const TOKEN = process.env.NEXT_PUBLIC_MIXPANEL_TOKEN;
-// 기본: 찰떡 도메인의 /ingest 로 보내고, next.config.ts 가 믹스패널로 넘긴다 (광고 차단 우회).
-// EU 프로젝트처럼 주소를 바꿔야 하면 NEXT_PUBLIC_MIXPANEL_API_HOST 로 덮어쓴다.
+// 기본: 찰떡 도메인의 /ctd 로 보내고, next.config.ts 가 믹스패널로 넘긴다 (광고 차단 우회).
+// 광고 차단 목록이 '/track/?verbose=' 모양도 막아서 경로 이름도 바꾼다. next.config.ts 와 짝을 맞출 것.
+// EU 프로젝트처럼 믹스패널 주소로 직접 보내야 하면 NEXT_PUBLIC_MIXPANEL_API_HOST 로 덮어쓴다(이때는 기본 경로 사용).
 const API_HOST = process.env.NEXT_PUBLIC_MIXPANEL_API_HOST;
+const API_ROUTES = { track: "e/", engage: "u/", groups: "g/", record: "r/", flags: "f/", settings: "s/" };
 
 let client: Promise<OverridedMixpanel | null> | null = null;
 
@@ -44,7 +46,9 @@ function getClient(): Promise<OverridedMixpanel | null> {
         mixpanel.init(TOKEN, {
           track_pageview: "url-with-path",
           persistence: "localStorage",
-          api_host: API_HOST || `${window.location.origin}/ingest`,
+          ...(API_HOST
+            ? { api_host: API_HOST }
+            : { api_host: `${window.location.origin}/ctd`, api_routes: API_ROUTES }),
         });
         return mixpanel;
       })
