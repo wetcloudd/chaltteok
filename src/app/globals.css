@@ -4,7 +4,7 @@
 @custom-variant dark (&:is(.dark *));
 
 /*
- * 찰떡 디자인 토큰 (원티드 톤)
+ * 찰떡 디자인 토큰 (원티드 몽타주)
  * - 배경은 흰색, 포인트 색은 블루 #0066FF 하나만 (CTA·선택 상태·내 고민 강조에만)
  * - 글자·선은 같은 회색의 투명도 단계로 위계를 만든다 (88% · 61% · 28% · 16%)
  * - 카드 라운드 12px, 그림자 대신 얇은 선
@@ -13,40 +13,41 @@
 :root {
   --radius: 0.75rem; /* 12px: 카드·큰 버튼 */
 
-  --background: #ffffff;
-  --foreground: #171719; /* label-normal */
+  /* 색은 모두 원티드 몽타주 토큰(@montage-ui/core/theme.css)을 그대로 쓴다 */
+  --background: var(--semantic-background-neutral-primary);
+  --foreground: var(--semantic-foreground-neutral-primary);
 
-  --card: #ffffff;
-  --card-foreground: #171719;
-  --popover: #ffffff;
-  --popover-foreground: #171719;
+  --card: var(--semantic-background-neutral-primary);
+  --card-foreground: var(--semantic-foreground-neutral-primary);
+  --popover: var(--semantic-surface-elevated-primary);
+  --popover-foreground: var(--semantic-foreground-neutral-primary);
 
-  --primary: #0066ff; /* 유일한 포인트 색 */
-  --primary-foreground: #ffffff;
-  --primary-strong: #005eeb; /* hover */
-  --primary-soft: #eaf2fe; /* 선택 배경 */
+  --primary: var(--semantic-surface-brand-primary);
+  --primary-foreground: var(--semantic-static-white);
+  --primary-strong: var(--semantic-surface-brand-strong);
+  --primary-soft: rgba(var(--semantic-surface-brand-primary-rgb), 0.08);
 
-  --secondary: #f4f4f5; /* 회색 채움 버튼·칩 */
-  --secondary-foreground: #171719;
+  --secondary: var(--semantic-surface-neutral-secondary);
+  --secondary-foreground: var(--semantic-foreground-neutral-primary);
 
-  --muted: #f7f7f8; /* 옅은 배경 */
-  --muted-foreground: rgb(55 56 60 / 0.61); /* label-alternative */
+  --muted: var(--semantic-background-neutral-secondary);
+  --muted-foreground: var(--semantic-foreground-neutral-tertiary);
 
-  --accent: #f4f4f5;
-  --accent-foreground: #171719;
+  --accent: var(--semantic-surface-neutral-secondary);
+  --accent-foreground: var(--semantic-foreground-neutral-primary);
 
-  --destructive: #ff4242;
+  --destructive: var(--semantic-foreground-negative-primary);
 
-  --border: rgb(112 115 124 / 0.22); /* line-normal */
-  --input: rgb(112 115 124 / 0.22);
-  --ring: #0066ff;
+  --border: var(--semantic-line-neutral-secondary);
+  --input: var(--semantic-line-neutral-primary);
+  --ring: var(--semantic-foreground-brand-primary);
 
-  /* 원티드 라벨 위계 */
-  --label-strong: #000000;
-  --label-neutral: rgb(46 47 51 / 0.88);
-  --label-alternative: rgb(55 56 60 / 0.61);
-  --label-assistive: rgb(55 56 60 / 0.28);
-  --line-subtle: rgb(112 115 124 / 0.08);
+  /* 글자 위계 */
+  --label-strong: var(--semantic-foreground-neutral-strong);
+  --label-neutral: var(--semantic-foreground-neutral-secondary);
+  --label-alternative: var(--semantic-foreground-neutral-tertiary);
+  --label-assistive: var(--semantic-foreground-neutral-quaternary);
+  --line-subtle: var(--semantic-line-neutral-tertiary);
 }
 
 @theme inline {
@@ -105,4 +106,10 @@
   h3 {
     letter-spacing: -0.02em;
   }
+}
+
+/* 몽타주 입력창 안내 문구 색 (Tailwind 기본값보다 우선) */
+input::placeholder,
+textarea::placeholder {
+  color: var(--semantic-foreground-neutral-quaternary);
 }

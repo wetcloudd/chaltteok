@@ -1,14 +1,23 @@
-import { ChartBar, Stack, WarningCircle } from "@/components/icons";
+"use client";
+
+import { useState } from "react";
+import { CaretDown, ChartBar, Stack, WarningCircle } from "@/components/icons";
 import { EffectLevel } from "@/components/EffectLevel";
 import { EffectBadge } from "@/components/Tags";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { track } from "@/lib/analytics";
+import { cn } from "@/lib/utils";
 import { concernTagSet } from "@/lib/concerns";
 import { EFFECT_TAGS } from "@/lib/types";
 import type { Concern, ShelfAnalysis } from "@/lib/types";
 
 export function ShelfSummary({ analysis, concerns }: { analysis: ShelfAnalysis; concerns: Concern[] }) {
   const focus = concernTagSet(concerns);
-  const ordered = [...EFFECT_TAGS.filter((t) => focus.has(t)), ...EFFECT_TAGS.filter((t) => !focus.has(t))];
+  const mine = EFFECT_TAGS.filter((t) => focus.has(t));
+  const others = EFFECT_TAGS.filter((t) => !focus.has(t));
+  // 내 고민과 상관없는 효과는 접어 두고, 궁금할 때만 펼쳐 본다
+  const [showOthers, setShowOthers] = useState(false);
 
   return (
     <section className="space-y-3">
@@ -21,11 +30,32 @@ export function ShelfSummary({ analysis, concerns }: { analysis: ShelfAnalysis; 
           <CardDescription>제품 {analysis.productCount}개 기준</CardDescription>
         </CardHeader>
         <div className="divide-y divide-line-subtle">
-          {ordered.map((t) => (
-            <EffectLevel key={t} label={t} level={analysis.levels[t]} highlight={focus.has(t)} />
+          {mine.map((t) => (
+            <EffectLevel key={t} label={t} level={analysis.levels[t]} highlight lacking={analysis.missing.includes(t)} />
           ))}
         </div>
-        <p className="text-[13px] text-label-assistive">파란색은 내 고민과 관련된 효과예요.</p>
+        {others.length > 0 && (
+          <Collapsible
+            open={showOthers}
+            onOpenChange={(open) => {
+              setShowOthers(open);
+              if (open) track("effect_profile_expanded", { product_count: analysis.productCount });
+            }}
+          >
+            <CollapsibleContent className="divide-y divide-line-subtle border-t border-line-subtle">
+              {others.map((t) => (
+                <EffectLevel key={t} label={t} level={analysis.levels[t]} />
+              ))}
+            </CollapsibleContent>
+            <CollapsibleTrigger className="mt-1 flex w-full items-center justify-center gap-1 rounded-md py-2.5 text-[14px] font-medium text-label-alternative outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/40">
+              {showOthers ? "다른 효과 접기" : `다른 효과 ${others.length}개 보기`}
+              <CaretDown className={cn("size-4 transition-transform", showOthers && "rotate-180")} />
+            </CollapsibleTrigger>
+          </Collapsible>
+        )}
+        <p className="text-[13px] text-label-assistive">
+          파란색은 내 고민과 관련된 효과예요. 부족한 효과는 아래 추천에서 채워드려요.
+        </p>
       </Card>
 
       {analysis.missing.length > 0 && (

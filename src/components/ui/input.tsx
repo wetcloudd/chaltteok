@@ -1,18 +1,22 @@
-import * as React from "react";
+"use client";
 
-import { cn } from "@/lib/utils";
+import { TextField, TextFieldContent } from "@montage-ui/core";
+import type { ComponentProps, ReactNode } from "react";
 
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+/** 원티드 몽타주 입력창. leadingIcon을 주면 왼쪽에 아이콘(검색 등)을 붙인다 */
+function Input({
+  className,
+  leadingIcon,
+  size: _size,
+  ...props
+}: Omit<ComponentProps<"input">, "size" | "onReset"> & { leadingIcon?: ReactNode; size?: never }) {
+  void _size;
   return (
-    <input
-      type={type}
-      data-slot="input"
-      className={cn(
-        "flex h-12 w-full min-w-0 rounded-lg border border-input bg-background px-4 text-[16px] outline-none transition-[color,box-shadow] placeholder:text-label-assistive",
-        "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/15",
-        "disabled:cursor-not-allowed disabled:opacity-40 [&::-webkit-search-cancel-button]:hidden",
-        className,
-      )}
+    <TextField
+      width="100%"
+      size="large"
+      className={className}
+      leadingContent={leadingIcon ? <TextFieldContent variant="icon">{leadingIcon}</TextFieldContent> : undefined}
       {...props}
     />
   );

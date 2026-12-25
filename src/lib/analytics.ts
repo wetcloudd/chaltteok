@@ -22,6 +22,7 @@ export type EventName =
   | "custom_product_added"
   | "recommendation_viewed"
   | "recommendations_expanded"
+  | "effect_profile_expanded"
   | "product_detail_clicked"
   | "onboarding_completed"
   | "shelf_completed"

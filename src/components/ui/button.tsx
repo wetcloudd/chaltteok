@@ -1,48 +1,82 @@
-import * as React from "react";
-import { Slot as SlotPrimitive } from "radix-ui";
-import { cva, type VariantProps } from "class-variance-authority";
+"use client";
 
-import { cn } from "@/lib/utils";
+import { Button as MButton, IconButton, TextButton } from "@montage-ui/core";
+import { isValidElement, type ComponentProps, type ElementType, type ReactElement, type ReactNode } from "react";
+import { splitIcons } from "./split-icons";
 
-const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap font-semibold transition-colors outline-none focus-visible:ring-[3px] focus-visible:ring-ring/40 disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-5",
-  {
-    variants: {
-      variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-strong",
-        outline: "border border-border bg-background text-foreground hover:bg-muted",
-        secondary: "bg-secondary text-secondary-foreground hover:bg-[#ebebed]",
-        ghost: "text-label-alternative hover:bg-muted hover:text-foreground",
-        link: "text-label-alternative underline-offset-4 hover:text-foreground hover:underline",
-        destructive: "bg-destructive text-white hover:bg-destructive/90",
-      },
-      size: {
-        default: "h-12 rounded-lg px-5 text-[16px]", // 원티드 Large: 48px, 12px
-        sm: "h-9 rounded-md px-3 text-[14px] [&_svg:not([class*='size-'])]:size-4",
-        lg: "h-14 rounded-lg px-6 text-[17px]",
-        icon: "size-10 rounded-md",
-        "icon-sm": "size-8 rounded-md [&_svg:not([class*='size-'])]:size-4",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
-  },
-);
+type Variant = "default" | "outline" | "secondary" | "ghost" | "link" | "destructive";
+type Size = "default" | "sm" | "lg" | "icon" | "icon-sm";
 
-function Button({
-  className,
-  variant,
-  size,
-  asChild = false,
-  ...props
-}: React.ComponentProps<"button"> &
-  VariantProps<typeof buttonVariants> & {
-    asChild?: boolean;
-  }) {
-  const Comp = asChild ? SlotPrimitive.Slot : "button";
-  return <Comp data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props} />;
+type ButtonProps = ComponentProps<"button"> & {
+  variant?: Variant;
+  size?: Size;
+  /** 자식 요소(Link, a)를 버튼 모양으로 그린다 */
+  asChild?: boolean;
+};
+
+/**
+ * 원티드 몽타주 버튼. 예전 shadcn 버튼과 같은 이름·옵션을 그대로 받아서 화면 코드는 바꾸지 않는다.
+ * - default: 채운 파란 버튼 / outline: 테두리 버튼 / secondary: 회색 채움
+ * - ghost·link: 텍스트 버튼 / icon: 아이콘 버튼
+ */
+function Button({ variant = "default", size = "default", asChild = false, className, children, ...props }: ButtonProps) {
+  // asChild면 자식(Link 등)을 몽타주 버튼의 실제 태그로 쓴다
+  let as: ElementType | undefined;
+  let rest: Record<string, unknown> = props;
+  let inner: ReactNode = children;
+  if (asChild && isValidElement(children)) {
+    const child = children as ReactElement<{ children?: ReactNode } & Record<string, unknown>>;
+    const { children: childChildren, ...childProps } = child.props;
+    as = child.type as ElementType;
+    rest = { ...props, ...childProps };
+    inner = childChildren;
+  }
+
+  const fullWidth = /\bw-full\b/.test(className ?? "");
+  const cls = className?.replace(/\bw-full\b/, "").trim() || undefined;
+
+  if (size === "icon" || size === "icon-sm") {
+    return (
+      <IconButton as={as} variant="normal" size={size === "icon" ? "medium" : "small"} className={cls} {...rest}>
+        {inner}
+      </IconButton>
+    );
+  }
+
+  const { leading, trailing, content } = splitIcons(inner);
+
+  if (variant === "ghost" || variant === "link") {
+    return (
+      <TextButton
+        as={as}
+        color="assistive"
+        size={size === "sm" ? "small" : "medium"}
+        leadingContent={leading}
+        trailingContent={trailing}
+        className={cls}
+        {...rest}
+      >
+        {content}
+      </TextButton>
+    );
+  }
+
+  return (
+    <MButton
+      as={as}
+      variant={variant === "default" || variant === "destructive" || variant === "secondary" ? "solid" : "outlined"}
+      color={variant === "destructive" ? "negative" : variant === "default" ? "primary" : "assistive"}
+      size={size === "sm" ? "small" : "large"}
+      fullWidth={fullWidth}
+      leadingContent={leading}
+      trailingContent={trailing}
+      className={cls}
+      {...rest}
+    >
+      {content}
+    </MButton>
+  );
 }
 
-export { Button, buttonVariants };
+
+export { Button };

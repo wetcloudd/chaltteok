@@ -28,7 +28,7 @@ export function AppHeader() {
       <Link href="/" className={`text-[20px] font-bold tracking-[-0.03em] ${isHome ? "px-2" : ""}`}>
         찰떡<span className="text-primary">.</span>
       </Link>
-      <Button variant="ghost" size="sm" asChild className="ml-auto text-label-neutral">
+      <Button variant="ghost" size="sm" asChild className="ml-auto mr-1">
         <Link href="/shelf">
           <Basket className="size-5" />
           내 화장대

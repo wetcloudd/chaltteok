@@ -1,19 +1,11 @@
-import * as React from "react";
+"use client";
 
-import { cn } from "@/lib/utils";
+import { TextArea } from "@montage-ui/core";
+import type { ComponentProps } from "react";
 
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
-  return (
-    <textarea
-      data-slot="textarea"
-      className={cn(
-        "flex min-h-32 w-full rounded-lg border border-input bg-background px-4 py-3 text-[15px] leading-relaxed outline-none transition-[color,box-shadow] placeholder:text-label-assistive",
-        "focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-primary/15 disabled:cursor-not-allowed disabled:opacity-40",
-        className,
-      )}
-      {...props}
-    />
-  );
+/** 원티드 몽타주 여러 줄 입력창 */
+function Textarea({ className, rows = 4, value, ...props }: Omit<ComponentProps<"textarea">, "value"> & { value?: string }) {
+  return <TextArea width="100%" size="large" minRows={rows} value={value} className={className} {...props} />;
 }
 
 export { Textarea };

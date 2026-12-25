@@ -67,18 +67,15 @@ export function ProductSearch() {
       <label htmlFor="product-search" className="sr-only">
         제품명 검색
       </label>
-      <div className="relative">
-        <MagnifyingGlass className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-label-assistive" />
-        <Input
-          id="product-search"
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="브랜드나 제품명으로 검색 (예: 토리든)"
-          autoComplete="off"
-          className="bg-muted pl-11 focus-visible:bg-background"
-        />
-      </div>
+      <Input
+        id="product-search"
+        type="search"
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="브랜드나 제품명으로 검색 (예: 토리든)"
+        autoComplete="off"
+        leadingIcon={<MagnifyingGlass />}
+      />
 
       {showResults && (
         <div className="mt-2 overflow-hidden rounded-lg border border-border">

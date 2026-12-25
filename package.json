@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
-    "@phosphor-icons/react": "^2.1.10",
+    "@montage-ui/core": "^4.5.1",
+    "@montage-ui/icon": "^4.5.1",
+    "@montage-ui/nextjs": "^4.5.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "mixpanel-browser": "^2.87.0",

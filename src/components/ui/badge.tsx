@@ -1,38 +1,46 @@
-import * as React from "react";
-import { Slot as SlotPrimitive } from "radix-ui";
-import { cva, type VariantProps } from "class-variance-authority";
+"use client";
 
-import { cn } from "@/lib/utils";
+import { ContentBadge } from "@montage-ui/core";
+import type { ComponentProps } from "react";
+import { splitIcons } from "./split-icons";
 
-const badgeVariants = cva(
-  "inline-flex w-fit shrink-0 items-center justify-center gap-1 whitespace-nowrap rounded-sm px-2 py-0.5 text-[12px] font-medium leading-[18px] [&>svg]:pointer-events-none [&>svg]:size-3.5",
-  {
-    variants: {
-      variant: {
-        /** 포인트: 내 고민·고함량처럼 강조할 때만 */
-        default: "bg-primary-soft text-primary",
-        /** 기본 정보 (효과 태그 등) */
-        secondary: "bg-secondary text-label-neutral",
-        /** 테두리만 (카테고리 등) */
-        outline: "border border-border text-label-alternative",
-        /** 주의: 포인트 색을 늘리지 않으려고 회색 + 아이콘으로 표현 */
-        caution: "border border-border bg-background text-label-neutral",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  },
-);
+type Variant = "default" | "secondary" | "outline" | "caution" | "warning";
 
-function Badge({
-  className,
-  variant,
-  asChild = false,
-  ...props
-}: React.ComponentProps<"span"> & VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
-  const Comp = asChild ? SlotPrimitive.Slot : "span";
-  return <Comp data-slot="badge" className={cn(badgeVariants({ variant }), className)} {...props} />;
+/**
+ * 원티드 몽타주 ContentBadge.
+ * - default: 파란 강조 (내 고민·고함량·유효성분) / secondary: 회색 채움 (효과 태그)
+ * - outline: 테두리만 (카테고리) / caution: 테두리 + 경고 아이콘 (주의 성분)
+ * - warning: 주황 강조 (내 고민에 부족한 효과)
+ */
+function Badge({ variant = "default", children, className, title }: ComponentProps<"span"> & { variant?: Variant }) {
+  const { leading, trailing, content } = splitIcons(children);
+  const common = { size: "small" as const, leadingContent: leading, trailingContent: trailing, className, title };
+  switch (variant) {
+    case "default":
+      return (
+        <ContentBadge {...common} variant="solid" color="accent" accentColor="semantic.foreground.brand.primary" accentBackgroundColor="semantic.surface.brand.subtle">
+          {content}
+        </ContentBadge>
+      );
+    case "warning":
+      return (
+        <ContentBadge {...common} variant="solid" color="accent" accentColor="semantic.foreground.cautionary.primary" accentBackgroundColor="semantic.surface.cautionary.primary">
+          {content}
+        </ContentBadge>
+      );
+    case "secondary":
+      return (
+        <ContentBadge {...common} variant="solid" color="neutral">
+          {content}
+        </ContentBadge>
+      );
+    default:
+      return (
+        <ContentBadge {...common} variant="outlined" color="neutral">
+          {content}
+        </ContentBadge>
+      );
+  }
 }
 
-export { Badge, badgeVariants };
+export { Badge };
