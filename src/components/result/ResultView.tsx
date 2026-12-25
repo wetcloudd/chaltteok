@@ -2,8 +2,9 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { PencilSimple } from "@/components/icons";
+import { CaretDown, PencilSimple } from "@/components/icons";
 import { Disclaimer } from "@/components/Disclaimer";
+import { OrderNotice } from "@/components/OrderNotice";
 import { EmptyState } from "@/components/EmptyState";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,6 +22,9 @@ import type { Category, RecommendRequest, RecommendResponse } from "@/lib/types"
 
 type Tab = "owned" | "concern";
 
+/** 처음에 보여줄 추천 개수. 나머지는 '더보기'로 */
+const FIRST_SHOW = 5;
+
 export function ResultView() {
   const profile = useProfile();
   const shelf = useShelf();
@@ -30,6 +34,8 @@ export function ResultView() {
   const [failedKey, setFailedKey] = useState<string | null>(null);
   // 분석할 조합에서 '뺀' 제품 id. 새로 담은 제품은 기본으로 포함되도록 '선택'이 아니라 '제외'를 저장한다
   const [excluded, setExcluded] = useState<Set<string>>(() => new Set());
+  // '더보기'를 누른 목록 (탭+카테고리 조합별로 기억)
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
   const selected = useMemo(
     () => new Set((shelf ?? []).map((s) => s.id).filter((id) => !excluded.has(id))),
@@ -108,19 +114,38 @@ export function ResultView() {
     if (list.length === 0) {
       return <EmptyState message="이 조건에 맞는 제품이 아직 없어요. 다른 카테고리를 확인해 보세요." />;
     }
+    const listKey = `${t}:${category}`;
+    const open = expanded.has(listKey);
+    const shown = open ? list : list.slice(0, FIRST_SHOW);
+    const rest = list.length - shown.length;
     return (
-      <ol className="space-y-3">
-        {list.map((r, i) => (
-          <RecommendationCard
-            key={r.product.id}
-            rec={r}
-            rank={i + 1}
-            tab={t}
-            details={data.details}
-            cautionDetails={data.cautionDetails}
-          />
-        ))}
-      </ol>
+      <>
+        <OrderNotice className="mb-3" />
+        <ol className="space-y-3">
+          {shown.map((r, i) => (
+            <RecommendationCard
+              key={r.product.id}
+              rec={r}
+              rank={i + 1}
+              tab={t}
+              cautionDetails={data.cautionDetails}
+            />
+          ))}
+        </ol>
+        {rest > 0 && (
+          <Button
+            variant="outline"
+            className="mt-3 w-full"
+            onClick={() => {
+              setExpanded((prev) => new Set(prev).add(listKey));
+              track("recommendations_expanded", { tab: t, category, hidden_count: rest });
+            }}
+          >
+            추천 {rest}개 더보기
+            <CaretDown />
+          </Button>
+        )}
+      </>
     );
   };
 

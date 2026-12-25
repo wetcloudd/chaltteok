@@ -5,6 +5,7 @@
 import productsJson from "@/data/products.json";
 import ingredientsJson from "@/data/ingredients.json";
 import { findHighlights } from "./concentration";
+import { findActives } from "./actives";
 import type { DictEntry, Product, ProductSummary } from "./types";
 
 export const products = productsJson as Product[];
@@ -25,13 +26,17 @@ export function lookupIngredient(key: string): DictEntry | undefined {
 }
 
 export function toSummary(p: Product): ProductSummary {
+  const highlights = findHighlights(p.ingredients, p.name);
+  const highlighted = new Set(highlights.map((h) => h.label));
   return {
     id: p.id,
     brand: p.brand,
     name: p.name,
     category: p.category,
     imageUrl: p.image_url ?? null,
-    highlights: findHighlights(p.ingredients, p.name),
+    highlights,
+    // 고함량으로 이미 보여주는 성분(판테놀 5% 등)은 포인트 성분에서 뺀다
+    actives: findActives(p.ingredients).filter((a) => !highlighted.has(a.label)),
   };
 }
 

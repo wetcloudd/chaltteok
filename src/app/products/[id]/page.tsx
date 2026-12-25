@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { Flask } from "@/components/icons";
 import { Disclaimer } from "@/components/Disclaimer";
+import { OrderNotice } from "@/components/OrderNotice";
 import { CautionInfo, IngredientInfo } from "@/components/IngredientInfo";
 import { ProductImage } from "@/components/ProductImage";
-import { CautionBadge, CategoryBadge, EffectBadge, HighlightBadge } from "@/components/Tags";
+import { ActiveBadge, CautionBadge, CategoryBadge, EffectBadge, HighlightBadge } from "@/components/Tags";
 import { MyFit } from "@/components/product/MyFit";
 import { OliveYoungButton } from "@/components/product/OliveYoungButton";
 import { analyzeIngredients } from "@/lib/analyze";
@@ -32,9 +33,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
   const summary = toSummary(product);
   const analysis = analyzeIngredients(product.ingredients);
   const tagged = new Map(analysis.matched.map((m) => [m.order, m.entry]));
-  const details = getIngredientDetails(
-    analysis.matched.filter((m) => m.entry.weight >= 1 && m.entry.effect_tags.length > 0).map((m) => m.entry.name),
-  );
+  // 흔한 기본 성분(판테놀 등)이라도 이 제품에서 고함량이면 핵심 성분으로 본다
+  const highlighted = new Set(summary.highlights.map((h) => h.label));
+  const isCoreEntry = (e: { name: string; weight: number; effect_tags: string[] }) =>
+    e.effect_tags.length > 0 && (e.weight >= 1 || highlighted.has(e.name));
+  const details = getIngredientDetails(analysis.matched.filter((m) => isCoreEntry(m.entry)).map((m) => m.entry.name));
   const cautionTexts = Object.fromEntries(analysis.cautionTags.map((t) => [t, getCautionDetail(t) ?? ""]));
 
   return (
@@ -49,6 +52,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
         <CategoryBadge category={product.category} />
         {summary.highlights.map((h) => (
           <HighlightBadge key={h.label} highlight={h} />
+        ))}
+        {summary.actives.map((a) => (
+          <ActiveBadge key={a.label} active={a} />
         ))}
       </div>
 
@@ -70,15 +76,43 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
         <p className="mt-8 rounded-lg bg-muted p-4 text-[14px] text-label-alternative">아직 성분 정보가 준비되지 않은 제품이에요.</p>
       ) : (
         <>
+          <OrderNotice className="mt-6" />
+
+          {summary.actives.length > 0 && (
+            <section className="mt-6">
+              <h2 className="text-[17px] font-bold">주요 유효성분</h2>
+              <p className="mb-3 mt-1 text-[13px] text-label-assistive">
+                화장품에서 많이 찾는 유효성분 중 이 제품에 들어 있는 것들이에요.
+              </p>
+              <ul className="divide-y divide-line-subtle rounded-lg border border-border">
+                {summary.actives.map((a) => (
+                  <li key={a.label} className="flex gap-3 px-4 py-3">
+                    <Flask className="mt-0.5 size-4 shrink-0 text-primary" />
+                    <div className="min-w-0 flex-1">
+                      <p className="flex flex-wrap items-baseline gap-x-2">
+                        <b className="text-[15px] font-semibold">{a.label}</b>
+                        <span className="text-[12px] text-label-assistive">
+                          {a.order === 1 ? "가장 많이 들어 있어요" : `${a.order}번째로 많이 들어 있어요`}
+                        </span>
+                      </p>
+                      <p className="mt-0.5 text-[14px] leading-relaxed text-label-alternative">{a.description}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
           <Suspense fallback={null}>
             <MyFit
               productId={product.id}
               details={details}
+              total={product.ingredients.length}
               matched={analysis.matched.map((m) => ({
                 name: m.entry.name,
                 order: m.order,
                 effectTags: m.entry.effect_tags,
-                weight: m.entry.weight,
+                weight: highlighted.has(m.entry.name) ? 1 : m.entry.weight,
               }))}
             />
           </Suspense>
@@ -111,12 +145,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[id]"
           <section className="mt-8">
             <h2 className="text-[17px] font-bold">전성분 {product.ingredients.length}개</h2>
             <p className="mb-3 mt-1 text-[13px] text-label-assistive">
-              함량이 많은 순서로 적혀 있어요. 1% 이하 성분은 순서가 섞일 수 있어요. 굵은 성분을 누르면 설명을 볼 수 있어요.
+              많이 들어간 순서로 적혀 있어요. 굵은 성분을 누르면 설명을 볼 수 있어요.
             </p>
             <ol className="divide-y divide-line-subtle rounded-lg border border-border">
               {product.ingredients.map((ing) => {
                 const entry = tagged.get(ing.order);
-                const isCore = !!entry && entry.effect_tags.length > 0 && entry.weight >= 1;
+                const isCore = !!entry && isCoreEntry(entry);
                 const row = (
                   <div>
                     <p className={cn("text-[15px]", isCore ? "font-semibold" : "text-label-neutral")}>{ing.name}</p>

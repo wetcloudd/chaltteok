@@ -101,6 +101,14 @@ export type ShelfItem =
     };
 
 /** 검색 결과로 내려주는 가벼운 제품 정보 */
+/** 포인트 성분: 잘 알려진 유효성분 (PDRN, 세콜지, 히알루론산 등) */
+export interface Active {
+  label: string; // 화면에 보여줄 짧은 이름: "PDRN", "5중 히알루론산"
+  order: number; // 해당 성분 중 가장 앞 순번
+  description: string;
+  keys: string[]; // 해당하는 전성분 key들
+}
+
 export interface ProductSummary {
   id: string;
   brand: string;
@@ -108,6 +116,7 @@ export interface ProductSummary {
   category: Category;
   imageUrl: string | null;
   highlights: Highlight[];
+  actives: Active[];
 }
 
 /** 전성분 분석 결과 */
@@ -136,11 +145,20 @@ export interface Reason {
   ingredient: string;
   order: number;
   tags: EffectTag[];
+  why?: string; // 내 고민 기준으로 왜 좋은지 한 줄 (결과 카드에 표시)
+}
+
+/** 같은 추천 목록 안에서 이 제품만 가진 차이점 한 줄 */
+export interface ProductPoint {
+  kind: "highlight" | "unique" | "front" | "main";
+  text: string; // 화면에 그대로 보여줄 문장
+  ingredient?: string; // 설명의 주인공 성분
 }
 
 export interface Recommendation {
   product: ProductSummary;
   score: number;
+  point: ProductPoint | null;
   reasons: Reason[];
   cautions: CautionTag[];
   fills: EffectTag[]; // 내 화장대에 부족한 효과 중 채워주는 것

@@ -21,6 +21,11 @@ export type EventName =
   | "custom_product_started"
   | "custom_product_added"
   | "recommendation_viewed"
+  | "recommendations_expanded"
+  | "product_detail_clicked"
+  | "onboarding_completed"
+  | "shelf_completed"
+  | "session_started"
   | "product_detail_viewed"
   | "oliveyoung_clicked"
   | "ingredient_detail_opened"
@@ -58,6 +63,7 @@ function getClient(): Promise<OverridedMixpanel | null> {
 }
 
 export function track(event: EventName, props: Props = {}) {
+  touchVisit();
   if (!TOKEN) {
     if (process.env.NODE_ENV === "development") console.debug("[track]", event, props);
     return;
@@ -71,5 +77,64 @@ export function setUserProps(props: Props) {
     if (!mp) return;
     mp.register(props);
     mp.people.set(props);
+  });
+}
+
+/* ───────── 재방문 측정 ─────────
+ * 30분 넘게 쉬었다가 다시 오면 새 방문으로 본다. 방문 횟수는 이 브라우저에만 저장한다(개인정보 없음).
+ * 모든 이벤트에 visit_number, is_returning이 붙어서 '처음 온 사람 vs 다시 온 사람'으로 나눠 볼 수 있다.
+ */
+const VISIT_KEY = "chaltteok:visits";
+const SESSION_GAP_MS = 30 * 60 * 1000;
+interface VisitState {
+  count: number;
+  first: number;
+  last: number;
+}
+
+function readVisit(): VisitState | null {
+  try {
+    const raw = localStorage.getItem(VISIT_KEY);
+    return raw ? (JSON.parse(raw) as VisitState) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeVisit(v: VisitState) {
+  try {
+    localStorage.setItem(VISIT_KEY, JSON.stringify(v));
+  } catch {
+    // 저장소를 못 쓰는 환경(시크릿 모드 등)에서는 재방문 측정만 건너뛴다
+  }
+}
+
+function touchVisit() {
+  if (typeof window === "undefined") return;
+  const v = readVisit();
+  if (v) writeVisit({ ...v, last: Date.now() });
+}
+
+/** 페이지를 열 때 한 번 부른다. 새 방문이면 session_started를 보낸다 */
+export function startSession() {
+  if (typeof window === "undefined") return;
+  const now = Date.now();
+  const prev = readVisit();
+  const isNew = !prev || now - prev.last > SESSION_GAP_MS;
+  const next: VisitState = prev
+    ? { count: isNew ? prev.count + 1 : prev.count, first: prev.first, last: now }
+    : { count: 1, first: now, last: now };
+  writeVisit(next);
+
+  const props = { visit_number: next.count, is_returning: next.count > 1 };
+  void getClient().then((mp) => {
+    if (!mp) return;
+    mp.register(props);
+    if (isNew) {
+      mp.track("session_started", {
+        ...props,
+        days_since_first_visit: Math.floor((now - next.first) / 86_400_000),
+      });
+    }
   });
 }

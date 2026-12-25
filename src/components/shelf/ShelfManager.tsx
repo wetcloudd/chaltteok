@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, PencilSimple } from "@/components/icons";
+import { PencilSimple } from "@/components/icons";
 import { BottomBar } from "@/components/BottomBar";
 import { EmptyState } from "@/components/EmptyState";
 import { PageHeader } from "@/components/PageHeader";
@@ -17,7 +17,7 @@ export function ShelfManager() {
 
   return (
     <>
-      <PageHeader title="내 화장대" description="갖고 있는 제품을 담으면, 부족한 효과를 채워줄 제품을 찾아드려요." />
+      <PageHeader title="내 화장대" description="갖고 있는 제품을 담으면, 부족한 효과를 채워줄 제품을 찾아드려요. 담을 제품이 없어도 괜찮아요." />
 
       <ProductSearch />
 
@@ -46,9 +46,8 @@ export function ShelfManager() {
           </Button>
         ) : (
           <Button className="w-full" asChild>
-            <Link href="/result">
+            <Link href="/result" onClick={() => track("shelf_completed", { product_count: shelf?.length ?? 0 })}>
               {shelf && shelf.length > 0 ? "찰떡 추천 보기" : "건너뛰고 추천 보기"}
-              <ArrowRight />
             </Link>
           </Button>
         )}

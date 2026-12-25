@@ -47,6 +47,7 @@ function Steps({ initial }: { initial: SkinProfile | null }) {
     saveProfile({ skinType, concerns, updatedAt: new Date().toISOString() });
     track("concerns_selected", { concerns, count: concerns.length });
     setUserProps({ skin_type: skinType, concerns });
+    track("onboarding_completed", { skin_type: skinType, concern_count: concerns.length });
     router.push("/shelf");
   };
 
@@ -119,7 +120,7 @@ function Steps({ initial }: { initial: SkinProfile | null }) {
                 이전
               </Button>
               <Button className="flex-[2]" onClick={finish} disabled={concerns.length === 0}>
-                내 화장대 등록하러 가기
+                다음
               </Button>
             </div>
           </BottomBar>

@@ -8,6 +8,8 @@ import { effectStrength, toLevel } from "./analyze";
 import { getCautionDetail, getIngredientDetails } from "./details";
 import { CONCERN_TAGS, orderWeight, RESULT_LIMIT, SKIN_TYPE_PENALTY, TAG_CAP } from "./constants";
 import { EFFECT_TAGS } from "./types";
+import { activeName } from "./actives";
+import { josa } from "./format";
 import type {
   CautionTag,
   Category,
@@ -15,6 +17,7 @@ import type {
   EffectTag,
   Product,
   ProductIngredient,
+  ProductPoint,
   Reason,
   RecommendRequest,
   RecommendResponse,
@@ -173,6 +176,7 @@ function scoreProduct(p: Product, ctx: ScoreContext): Recommendation {
   return {
     product: toSummary(p),
     score: Math.round(score * 10) / 10,
+    point: null, // 목록이 정해진 뒤 withPoints에서 채운다
     reasons,
     cautions: [...cautions],
     fills,
@@ -184,6 +188,204 @@ function rank(list: Recommendation[]): Recommendation[] {
     .filter((r) => r.score > 0 && r.reasons.length > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, RESULT_LIMIT);
+}
+
+/** 효과 태그 → 설명 문장에 쓰는 말 (치료·개선 같은 의약품 표현은 쓰지 않는다) */
+const TAG_NOUN: Record<EffectTag, string> = {
+  보습: "수분 보충",
+  장벽: "장벽 케어",
+  진정: "피부 진정",
+  "미백·잡티": "톤·잡티 케어",
+  "주름·탄력": "탄력 케어",
+  "피지·모공": "피지·모공 케어",
+  트러블: "트러블 케어",
+  각질: "각질 케어",
+  항산화: "항산화",
+};
+
+/** 효과 태그 → 결과 카드 성분 옆에 붙는 한 줄. 같은 효과가 겹치면 다음 표현을 쓴다 */
+const TAG_BENEFIT: Record<EffectTag, string[]> = {
+  보습: ["속건조를 촉촉하게 채워줘요", "수분이 날아가지 않게 붙잡아줘요", "건조해서 당기는 피부를 촉촉하게 해줘요"],
+  장벽: ["피부 장벽을 튼튼하게 받쳐줘요", "무너진 장벽을 채워 피부를 단단하게 해줘요", "외부 자극에 덜 흔들리는 피부로 가꿔줘요"],
+  진정: ["예민해진 피부를 편안하게 진정시켜줘요", "붉어지고 달아오른 피부를 가라앉혀줘요", "자극받은 피부를 차분하게 달래줘요"],
+  "미백·잡티": ["칙칙한 톤을 맑게 가꿔줘요", "잡티가 덜 보이도록 톤을 정돈해줘요", "환하고 고른 피부 톤을 도와줘요"],
+  "주름·탄력": ["탄력 있는 피부로 가꿔줘요", "잔주름이 덜 보이게 피부를 탄탄하게 해줘요", "처진 느낌 없이 쫀쫀하게 가꿔줘요"],
+  "피지·모공": ["피지와 모공을 깔끔하게 정돈해줘요", "번들거림을 줄여 모공을 덜 보이게 해줘요", "모공 속 피지를 깔끔하게 관리해줘요"],
+  트러블: ["올라온 트러블을 가라앉혀줘요", "트러블이 덜 올라오게 피부를 정돈해줘요", "트러블 자국까지 차분하게 관리해줘요"],
+  각질: ["묵은 각질을 부드럽게 정리해줘요", "거칠어진 피부 결을 매끈하게 해줘요", "다음 단계 흡수를 돕도록 결을 정돈해줘요"],
+  항산화: ["외부 자극으로부터 피부를 지켜줘요", "자외선·미세먼지에 지친 피부를 보호해줘요", "피부가 쉽게 칙칙해지지 않게 지켜줘요"],
+};
+
+/**
+ * 추천 이유 성분마다 '왜 나한테 좋은지' 한 줄.
+ * 같은 제품 안에서 문장이 겹치지 않게: 고를 효과가 적은 성분부터 내 고민의 주 효과를 배정하고,
+ * 같은 효과가 또 나오면 다음 표현을 쓴다.
+ */
+function withWhy(reasons: Reason[], weights: Map<EffectTag, number>): Reason[] {
+  const usedTags = new Set<EffectTag>();
+  const tagUses = new Map<EffectTag, number>();
+  const whyByIngredient = new Map<string, string>();
+  const order = [...reasons].sort((a, b) => a.tags.length - b.tags.length);
+  for (const r of order) {
+    const ranked = [...r.tags].sort((a, b) => (weights.get(b) ?? 0) - (weights.get(a) ?? 0));
+    const tag = ranked.find((t) => !usedTags.has(t)) ?? ranked[0];
+    if (!tag) continue;
+    usedTags.add(tag);
+    const n = tagUses.get(tag) ?? 0;
+    tagUses.set(tag, n + 1);
+    const phrases = TAG_BENEFIT[tag];
+    whyByIngredient.set(r.ingredient, phrases[n % phrases.length]);
+  }
+  return reasons.map((r) => ({ ...r, why: whyByIngredient.get(r.ingredient) }));
+}
+
+function effectPhrase(tags: EffectTag[]): string {
+  const nouns = [...new Set(tags)].slice(0, 2).map((t) => TAG_NOUN[t]);
+  return nouns.length === 2 ? `${nouns[0]}${josa(nouns[0], "과", "와")} ${nouns[1]}` : nouns[0];
+}
+
+/** 성분 효과와 가장 잘 맞는 내 고민 이름 */
+function concernFor(tags: EffectTag[], concerns: Concern[]): Concern {
+  const primary = concerns.find((c) => CONCERN_TAGS[c]?.some((x) => x.weight >= 1 && tags.includes(x.tag)));
+  return primary ?? concerns.find((c) => CONCERN_TAGS[c]?.some((x) => tags.includes(x.tag))) ?? concerns[0];
+}
+
+/**
+ * '이 제품만의 포인트': 같은 추천 목록의 다른 제품과 비교한 차이 + 그 성분이 내 고민에 왜 맞는지를
+ * 두 문장 이내로 설명한다.
+ * 차이 우선순위: 유일한 고함량 → 다른 추천엔 없는 포인트 성분(PDRN 등) → 다른 추천엔 없는 효과 성분
+ *              → 같은 성분을 가장 앞쪽에 담음 → 고함량 → (차이 없음: 가장 강한 추천 이유로 설명)
+ */
+function withPoints(
+  list: Recommendation[],
+  weights: Map<EffectTag, number>,
+  concerns: Concern[],
+  withShelf: boolean,
+): Recommendation[] {
+  type Core = { key: string; name: string; order: number; tags: EffectTag[]; relevant: boolean };
+  const relevantTags = (tags: EffectTag[]) => tags.filter((t) => weights.has(t));
+
+  const coresOf = (id: string): Core[] => {
+    const p = getProduct(id);
+    if (!p) return [];
+    const seen = new Set<string>();
+    const cores: Core[] = [];
+    for (const ing of p.ingredients) {
+      const entry = lookupIngredient(ing.key);
+      if (!entry || entry.weight < 1 || seen.has(entry.name) || entry.effect_tags.length === 0) continue;
+      seen.add(entry.name);
+      const focus = relevantTags(entry.effect_tags);
+      cores.push({ key: ing.key, name: entry.name, order: ing.order, tags: focus.length > 0 ? focus : entry.effect_tags, relevant: focus.length > 0 });
+    }
+    return cores;
+  };
+  /** 포인트 성분(또는 고함량 성분)이 가진 내 고민 관련 효과 */
+  const tagsOfKeys = (keys: string[]) => relevantTags(keys.flatMap((k) => lookupIngredient(k)?.effect_tags ?? []));
+
+  const cores = list.map((r) => coresOf(r.product.id));
+  const count = <T,>(items: T[][]) => {
+    const m = new Map<T, number>();
+    items.forEach((xs) => new Set(xs).forEach((x) => m.set(x, (m.get(x) ?? 0) + 1)));
+    return m;
+  };
+  const highlightCount = count(list.map((r) => r.product.highlights.map((h) => h.label)));
+  const activeCount = count(list.map((r) => r.product.actives.map((a) => a.label.replace(/^\d+중 /, ""))));
+  const holders = new Map<string, number[]>(); // 성분 → 그 성분이 든 제품들의 순번
+  cores.forEach((cs) => cs.forEach((c) => holders.set(c.name, [...(holders.get(c.name) ?? []), c.order])));
+
+  return list.map((r, i) => {
+    const mine = cores[i];
+    const actives = r.product.actives;
+    // 짧은 이름(유산균, 병풀 등)은 여러 성분을 묶은 이름이라, '다른 추천엔 없는'을 말할 때는
+    // 그 짧은 이름도 이 제품에만 있을 때만 쓴다. 아니면 원래 성분 이름을 쓴다
+    const shortName = (key: string) => {
+      const label = activeName(key, actives);
+      return label === key ? null : label;
+    };
+    const withShort = (key: string, name: string) => {
+      const label = shortName(key);
+      // '5중 히알루론산'처럼 묶음 이름이거나, 이미 이름에 들어 있는 말(병풀오일 ↔ 병풀)은 덧붙이지 않는다
+      const root = label?.replace(/\(.*\)/, "");
+      return label && !/중 /.test(label) && !label.includes("(") && root && !name.includes(root) ? `${name}(${label})` : name;
+    };
+    const uniqueName = (key: string, fallback: string) => {
+      const label = shortName(key);
+      return label && activeCount.get(label.replace(/^\d+중 /, "")) === 1 ? label : withShort(key, fallback);
+    };
+    const nameOf = (key: string, fallback: string) => shortName(key) ?? fallback;
+
+    let kind: ProductPoint["kind"] = "main";
+    let fact = "";
+    // name: 처음 소개할 때 이름, short: 설명 문장에서 다시 부를 때 이름
+    let lead: { name: string; short?: string; tags: EffectTag[] } | null = null;
+
+    const soloHighlight = r.product.highlights.find((h) => highlightCount.get(h.label) === 1);
+    const soloActive = actives.find((a) => activeCount.get(a.label.replace(/^\d+중 /, "")) === 1 && tagsOfKeys(a.keys).length > 0);
+    const uniques = mine.filter((c) => c.order <= 20 && holders.get(c.name)!.length === 1).sort((a, b) => a.order - b.order);
+    const uniqueRelevant = uniques.find((c) => c.relevant);
+    const front = mine
+      .filter((c) => c.relevant && c.order <= 10)
+      .filter((c) => {
+        const orders = holders.get(c.name)!;
+        return orders.length >= 2 && Math.min(...orders) === c.order && orders.filter((o) => o === c.order).length === 1;
+      })
+      .sort((a, b) => a.order - b.order)[0];
+    const highlight = r.product.highlights[0];
+    const pct = (h: { label: string; text: string }) => h.text.replace(h.label, "").trim();
+
+    if (soloHighlight) {
+      kind = "highlight";
+      fact = `추천 중 유일하게 ${soloHighlight.label}${josa(soloHighlight.label, "을", "를")} ${pct(soloHighlight)} 이상 담았어요.`;
+      lead = { name: soloHighlight.label, tags: tagsOfKeys([soloHighlight.label]) };
+    } else if (soloActive) {
+      kind = "unique";
+      fact = `다른 추천엔 없는 ${soloActive.label}${josa(soloActive.label, "이", "가")} 들어 있어요.`;
+      lead = { name: soloActive.label, tags: tagsOfKeys(soloActive.keys) };
+    } else if (uniqueRelevant) {
+      kind = "unique";
+      const name = uniqueName(uniqueRelevant.key, uniqueRelevant.name);
+      fact = `다른 추천엔 없는 ${name}${josa(name, "이", "가")} 들어 있어요.`;
+      lead = { name, short: shortName(uniqueRelevant.key) ?? undefined, tags: uniqueRelevant.tags };
+    } else if (front) {
+      kind = "front";
+      const name = withShort(front.key, front.name);
+      fact = `추천 제품 중 ${name}${josa(name, "을", "를")} 가장 앞쪽에 담았어요.`;
+      lead = { name, short: shortName(front.key) ?? undefined, tags: front.tags };
+    } else if (highlight) {
+      kind = "highlight";
+      fact = `${highlight.label}${josa(highlight.label, "을", "를")} ${pct(highlight)} 이상 담았어요.`;
+      lead = { name: highlight.label, tags: tagsOfKeys([highlight.label]) };
+    } else if (uniques[0]) {
+      kind = "unique";
+      const u = uniques[0];
+      const name = uniqueName(u.key, u.name);
+      fact = `다른 추천엔 없는 ${u.tags[0]} 성분 ${name}도 들어 있어요.`;
+    }
+
+    // 설명의 주인공: 차이를 만든 성분, 없으면 가장 강한 추천 이유
+    if (!lead || lead.tags.length === 0) {
+      const top = r.reasons[0];
+      if (top) {
+        const key = getProduct(r.product.id)?.ingredients.find((x) => lookupIngredient(x.key)?.name === top.ingredient)?.key;
+        lead = { name: key ? nameOf(key, top.ingredient) : top.ingredient, tags: top.tags };
+      }
+    }
+    if (!lead) return { ...r, reasons: withWhy(r.reasons, weights), point: null };
+
+    const concern = concernFor(lead.tags, concerns);
+    const newFills = withShelf ? r.fills.filter((t) => !lead!.tags.includes(t)) : [];
+    const ending = newFills.length > 0
+      ? `${concern} 고민에 잘 맞고, 내 화장대에 부족한 ${newFills.join("·")} 효과도 채워줘요.`
+      : `${concern} 고민에 잘 맞아요.`;
+    const called = fact && lead.short ? lead.short : lead.name;
+    const explain = `${called}${josa(called, "은", "는")} ${effectPhrase(lead.tags)}에 도움을 줘서 ${ending}`;
+
+    return {
+      ...r,
+      reasons: withWhy(r.reasons, weights),
+      point: { kind, text: fact ? `${fact} ${explain}` : explain, ingredient: lead.short ?? lead.name },
+    };
+  });
 }
 
 export function recommend(req: RecommendRequest): RecommendResponse {
@@ -201,14 +403,20 @@ export function recommend(req: RecommendRequest): RecommendResponse {
   // 탭 1: 내 화장대 보완 — 부족한 효과를 채우는 제품에 가산점, 이미 있는 카테고리는 감점
   const missing = shelf.length > 0 ? shelfAnalysis.missing : primaryTags(concerns);
   const ownedCategories = new Set(shelf.map((s) => s.category));
-  const owned = rank(candidates.map((p) => scoreProduct(p, { weights, penalties, missing, ownedCategories })));
+  const owned = withPoints(
+    rank(candidates.map((p) => scoreProduct(p, { weights, penalties, missing, ownedCategories }))),
+    weights,
+    concerns,
+    shelf.length > 0,
+  );
 
   // 탭 2: 고민별 — 고민 효과와 주의 성분만으로
-  const concern = rank(candidates.map((p) => scoreProduct(p, { weights, penalties })));
+  const concern = withPoints(rank(candidates.map((p) => scoreProduct(p, { weights, penalties }))), weights, concerns, false);
 
   // 화면에 나오는 성분의 상세 설명을 함께 내려준다
   const shownIngredients = [
     ...[...owned, ...concern].flatMap((r) => r.reasons.map((x) => x.ingredient)),
+    ...[...owned, ...concern].flatMap((r) => (r.point?.ingredient ? [r.point.ingredient] : [])),
     ...shelfAnalysis.overlaps.map((o) => o.ingredient),
   ];
   const shownCautions = new Set([
