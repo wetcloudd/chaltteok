@@ -8,9 +8,29 @@ import "@montage-ui/core/theme.css";
 import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
 import "./globals.css";
 
+const SITE_TITLE = "찰떡 · 내 피부에 찰떡인 올리브영 화장품";
+const SITE_DESCRIPTION = "피부 고민만 고르면 성분을 보고 나한테 맞는 올리브영 제품을 찾아드려요. 가입 없이 1분이면 돼요.";
+
 export const metadata: Metadata = {
-  title: "찰떡 · 내 피부에 찰떡인 올리브영 화장품",
-  description: "갖고 있는 화장품과 피부 고민을 바탕으로, 성분 근거가 있는 올리브영 제품을 추천해요.",
+  metadataBase: new URL("https://chaltteok-mu.vercel.app"),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  // 스레드·카카오톡·인스타 DM 등에 링크를 올릴 때 보이는 미리보기 카드
+  openGraph: {
+    type: "website",
+    locale: "ko_KR",
+    siteName: "찰떡",
+    url: "/",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "찰떡 - 내 피부에 찰떡인 올리브영 화장품" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    images: ["/og.png"],
+  },
 };
 
 export const viewport: Viewport = {
